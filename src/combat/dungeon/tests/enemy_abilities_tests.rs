@@ -25,13 +25,20 @@ fn hostile_melee_archetype_uses_ability_and_scales_by_difficulty() {
         .unwrap();
         entity
     };
+
+    // Il primo aggiornamento permette al nemico di acquisire il giocatore
+    // e inizializzare il proprio timer di attacco.
     app.update();
+
+    // Il Cutpurse attacca ogni 1,8 secondi.
+    advance_and_update(&mut app, 1.8);
 
     let hp_before = app.world().get::<HealthPool>(player).unwrap().current();
     assert!(hp_before < 1000.0);
 
     let profile = app.world().get::<EnemyCombatProfile>(cutpurse).unwrap();
     assert!((profile.damage_multiplier - 1.35).abs() < 0.001);
+
     let enemy_hp = app.world().get::<HealthPool>(cutpurse).unwrap().maximum();
     assert!((enemy_hp - 320.0 * 1.6).abs() < 0.1);
 }
@@ -56,9 +63,15 @@ fn hostile_caster_starts_cast_and_deals_damage_when_completed() {
         .unwrap()
     };
 
+    // Primo aggiornamento: il Pillager acquisisce il giocatore.
     advance_and_update(&mut app, 0.1);
+
+    // Secondo aggiornamento: l'IA vede il bersaglio e avvia Fireball.
+    advance_and_update(&mut app, 0.1);
+
     assert!(app.world().get::<ActiveCast>(pillager).is_some());
 
+    // Fireball richiede 1,5 secondi per completare il lancio.
     advance_and_update(&mut app, 1.6);
     app.update();
 
@@ -75,6 +88,7 @@ fn healer_archetype_heals_injured_ally_enemy() {
     let (taskmaster, injured_ally) = {
         let db = app.world().resource::<ContentDatabase>().clone();
         let mut commands = app.world_mut().commands();
+
         let taskmaster = spawn_enemy_from_archetype(
             &mut commands,
             &db,
@@ -84,6 +98,7 @@ fn healer_archetype_heals_injured_ally_enemy() {
             None,
         )
         .unwrap();
+
         let injured = spawn_enemy_from_archetype(
             &mut commands,
             &db,
@@ -93,8 +108,10 @@ fn healer_archetype_heals_injured_ally_enemy() {
             None,
         )
         .unwrap();
+
         (taskmaster, injured)
     };
+
     app.update();
 
     app.world_mut()
@@ -118,5 +135,6 @@ fn healer_archetype_heals_injured_ally_enemy() {
         .get::<HealthPool>(injured_ally)
         .unwrap()
         .current();
+
     assert!(healed_hp > 160.0);
 }
