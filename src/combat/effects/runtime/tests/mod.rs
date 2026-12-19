@@ -60,6 +60,8 @@ fn damage_test_database() -> (ContentDatabase, ContentId) {
             version: "1.0.0".to_string(),
             description: String::new(),
             dependencies: Vec::new(),
+            priority: 0,
+            override_policy: crate::content::PackOverridePolicy::Strict,
         })
         .unwrap();
 
@@ -136,6 +138,8 @@ fn threat_test_database(amount: f32) -> (ContentDatabase, ContentId) {
             version: "1.0.0".to_string(),
             description: String::new(),
             dependencies: Vec::new(),
+            priority: 0,
+            override_policy: crate::content::PackOverridePolicy::Strict,
         })
         .unwrap();
 
