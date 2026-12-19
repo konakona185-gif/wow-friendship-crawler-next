@@ -77,6 +77,7 @@ pub(super) fn sync_enemy_navigation_targets(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::content::ContentId;
 
     fn test_enemy_ai(target: Option<Entity>, returning_home: bool) -> EnemyAi {
         EnemyAi {
