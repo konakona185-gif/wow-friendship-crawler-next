@@ -33,9 +33,11 @@ fn classic_level_60_warrior_build_unlocks_mortal_strike_and_triggers_capstone_ra
             Transform::from_xyz(2.0, 0.0, 0.0),
         ))
         .id();
-    app.world_mut().entity_mut(warrior).insert(crate::combat::Target {
-        entity: Some(enemy),
-    });
+    app.world_mut()
+        .entity_mut(warrior)
+        .insert(crate::combat::Target {
+            entity: Some(enemy),
+        });
 
     app.world_mut()
         .get_mut::<KnownAbilities>(warrior)
@@ -57,7 +59,10 @@ fn classic_level_60_warrior_build_unlocks_mortal_strike_and_triggers_capstone_ra
     ];
 
     {
-        let mut alloc = app.world_mut().get_mut::<TalentAllocation>(warrior).unwrap();
+        let mut alloc = app
+            .world_mut()
+            .get_mut::<TalentAllocation>(warrior)
+            .unwrap();
         alloc
             .apply_build(&build, &database, Some(CharacterClass::Warrior), Some(60))
             .unwrap();
@@ -184,7 +189,12 @@ fn talent_system_supports_custom_trees_and_builds_beyond_classic_trees() {
 
     let mut alloc = TalentAllocation::default().with_budget(60);
     alloc
-        .allocate_point(&custom_talent, &database, Some(CharacterClass::Mage), Some(60))
+        .allocate_point(
+            &custom_talent,
+            &database,
+            Some(CharacterClass::Mage),
+            Some(60),
+        )
         .unwrap();
     assert_eq!(alloc.active_effects(&database), vec![custom_effect]);
     assert_eq!(

@@ -13,7 +13,9 @@ pub struct Character;
 #[derive(Component)]
 pub struct LocalPlayer;
 
-#[derive(Component, Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+#[derive(
+    Component, Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
+)]
 pub struct PlayerId(pub u64);
 
 #[derive(Component, Default)]

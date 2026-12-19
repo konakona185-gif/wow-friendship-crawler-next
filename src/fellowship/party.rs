@@ -229,7 +229,15 @@ pub(super) fn process_membership_requests(
     mut start_ready_messages: MessageReader<StartReadyCheck>,
     mut set_ready_messages: MessageReader<SetReadyState>,
     mut ready_outcomes: MessageWriter<ReadyCheckOutcome>,
-    mut player_query: Query<(Entity, &PlayerId, &CharacterBuild, Option<&mut FellowshipRole>), With<Character>>,
+    mut player_query: Query<
+        (
+            Entity,
+            &PlayerId,
+            &CharacterBuild,
+            Option<&mut FellowshipRole>,
+        ),
+        With<Character>,
+    >,
     mut fellowship: ResMut<Fellowship>,
 ) {
     for message in join_messages.read() {
@@ -350,17 +358,21 @@ pub(super) fn process_membership_requests(
 }
 
 pub(super) fn cleanup_fellowship(
-    player_query: Query<(Entity, &PlayerId, &CharacterBuild, Option<&FellowshipRole>), With<Character>>,
+    player_query: Query<
+        (Entity, &PlayerId, &CharacterBuild, Option<&FellowshipRole>),
+        With<Character>,
+    >,
     mut fellowship: ResMut<Fellowship>,
 ) {
     let mut active_players: HashMap<PlayerId, Vec<(Entity, bool, Option<FellowshipRole>)>> =
         HashMap::new();
 
     for (entity, player_id, build, role) in &player_query {
-        active_players
-            .entry(*player_id)
-            .or_default()
-            .push((entity, build.is_valid(), role.copied()));
+        active_players.entry(*player_id).or_default().push((
+            entity,
+            build.is_valid(),
+            role.copied(),
+        ));
     }
 
     let mut duplicate_ids = HashSet::new();

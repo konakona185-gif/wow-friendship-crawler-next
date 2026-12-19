@@ -64,7 +64,9 @@ fn test_dungeon() -> DungeonDefinition {
 #[test]
 fn valid_enemy_archetype_and_dungeon_pass_database_validation() {
     let mut database = database_with_classic_pack();
-    database.register_damage_school(physical_damage_school()).unwrap();
+    database
+        .register_damage_school(physical_damage_school())
+        .unwrap();
     database.register_effect(damage_effect()).unwrap();
     database.register_creature(test_creature()).unwrap();
     database.register_ability(ability()).unwrap();

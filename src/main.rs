@@ -271,8 +271,7 @@ fn run_headless_tests(app: &mut App) {
             .all(|resources| resources.pool(&rage_id).is_some());
 
         let mut talent_query = world.query_filtered::<&TalentAllocation, With<Character>>();
-        let talent_allocations: Vec<TalentAllocation> =
-            talent_query.iter(world).cloned().collect();
+        let talent_allocations: Vec<TalentAllocation> = talent_query.iter(world).cloned().collect();
         let talent_spent: Vec<u16> = {
             let database = world.resource::<ContentDatabase>();
             talent_allocations
@@ -770,4 +769,3 @@ fn warrior_starting_talents(database: &ContentDatabase) -> TalentAllocation {
         .expect("Configurazione talenti iniziale Arms/Fury del Warrior non valida.");
     allocation
 }
-

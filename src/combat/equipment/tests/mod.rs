@@ -33,11 +33,7 @@ pub(super) fn setup_app(database: ContentDatabase) -> App {
     app
 }
 
-pub(super) fn spawn_character(
-    app: &mut App,
-    class: CharacterClass,
-    level: u32,
-) -> Entity {
+pub(super) fn spawn_character(app: &mut App, class: CharacterClass, level: u32) -> Entity {
     let race = match class {
         CharacterClass::Druid => CharacterRace::NightElf,
         CharacterClass::Shaman => CharacterRace::Orc,

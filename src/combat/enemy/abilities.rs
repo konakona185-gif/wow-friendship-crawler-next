@@ -243,16 +243,15 @@ pub(in crate::combat) fn enemy_ability_ai_system(
                 AbilityTargeting::FriendlyUnit => {
                     let best_ally = friendly_enemies
                         .iter()
-                        .filter(|(_, _, _, _, ally_ai)| {
-                            ally_ai.is_none_or(|ai| !ai.returning_home)
-                        })
+                        .filter(|(_, _, _, _, ally_ai)| ally_ai.is_none_or(|ai| !ai.returning_home))
                         .filter_map(|(ally_entity, ally_transform, ally_pool, ally_stats, _)| {
                             let ratio = combatant_health_ratio(ally_pool, ally_stats)?;
                             if ratio > heal_threshold {
                                 return None;
                             }
-                            let distance =
-                                enemy_transform.translation.distance(ally_transform.translation);
+                            let distance = enemy_transform
+                                .translation
+                                .distance(ally_transform.translation);
                             (distance >= ability.range.min_range
                                 && distance <= ability.range.max_range)
                                 .then_some((ally_entity, ratio))

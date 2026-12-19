@@ -6,9 +6,7 @@ use crate::combat::{
 };
 
 fn drain_outcomes(app: &mut App) -> Vec<EquipmentOutcome> {
-    let mut reader = app
-        .world_mut()
-        .resource_mut::<Messages<EquipmentOutcome>>();
+    let mut reader = app.world_mut().resource_mut::<Messages<EquipmentOutcome>>();
     reader.drain().collect()
 }
 
@@ -66,7 +64,10 @@ fn equip_and_unequip_item_syncs_attributes_affixes_passives_and_inventory() {
     let inv = app.world().get::<Inventory>(player).unwrap();
     assert_eq!(inv.count_of(&id("item.cruel_barb")), 1);
     assert_eq!(
-        app.world().get::<Equipment>(player).unwrap().equipped_count(),
+        app.world()
+            .get::<Equipment>(player)
+            .unwrap()
+            .equipped_count(),
         1
     );
 }

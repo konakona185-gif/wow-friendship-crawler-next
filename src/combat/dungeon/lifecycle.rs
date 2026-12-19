@@ -62,7 +62,11 @@ pub enum DungeonRunEvent {
 
 fn ordered_encounters(dungeon: &DungeonDefinition) -> Vec<&crate::content::DungeonEncounterGroup> {
     let mut encounters: Vec<_> = dungeon.encounters.iter().collect();
-    encounters.sort_by(|a, b| a.unlock_order.cmp(&b.unlock_order).then_with(|| a.id.cmp(&b.id)));
+    encounters.sort_by(|a, b| {
+        a.unlock_order
+            .cmp(&b.unlock_order)
+            .then_with(|| a.id.cmp(&b.id))
+    });
     encounters
 }
 
@@ -201,9 +205,14 @@ pub(in crate::combat) fn dungeon_lifecycle_system(
         let difficulty = active_run.difficulty;
         let origin = active_run.origin;
         clear_active_enemies(&mut commands, &mut active_run);
-        if let Some((encounter_id, spawned)) =
-            spawn_encounter_by_index(&mut commands, database, dungeon, encounter_index, difficulty, origin)
-        {
+        if let Some((encounter_id, spawned)) = spawn_encounter_by_index(
+            &mut commands,
+            database,
+            dungeon,
+            encounter_index,
+            difficulty,
+            origin,
+        ) {
             active_run.active_encounter_id = Some(encounter_id.clone());
             active_run.spawned_enemies = spawned;
             events.write(DungeonRunEvent::EncounterReset { encounter_id });
@@ -226,9 +235,14 @@ pub(in crate::combat) fn dungeon_lifecycle_system(
         let next_index = active_run.current_encounter_index + 1;
         let difficulty = active_run.difficulty;
         let origin = active_run.origin;
-        if let Some((encounter_id, spawned)) =
-            spawn_encounter_by_index(&mut commands, database, dungeon, next_index, difficulty, origin)
-        {
+        if let Some((encounter_id, spawned)) = spawn_encounter_by_index(
+            &mut commands,
+            database,
+            dungeon,
+            next_index,
+            difficulty,
+            origin,
+        ) {
             let count = spawned.len();
             active_run.current_encounter_index = next_index;
             active_run.active_encounter_id = Some(encounter_id.clone());

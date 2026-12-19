@@ -14,11 +14,7 @@ pub struct ContentPackSources {
 }
 
 impl ContentPackSources {
-    pub fn with_source(
-        mut self,
-        label: impl Into<String>,
-        ron_source: impl Into<String>,
-    ) -> Self {
+    pub fn with_source(mut self, label: impl Into<String>, ron_source: impl Into<String>) -> Self {
         self.entries.push(ContentPackSourceEntry {
             label: label.into(),
             ron_source: ron_source.into(),
@@ -26,11 +22,7 @@ impl ContentPackSources {
         self
     }
 
-    pub fn push_source(
-        &mut self,
-        label: impl Into<String>,
-        ron_source: impl Into<String>,
-    ) {
+    pub fn push_source(&mut self, label: impl Into<String>, ron_source: impl Into<String>) {
         self.entries.push(ContentPackSourceEntry {
             label: label.into(),
             ron_source: ron_source.into(),

@@ -68,7 +68,11 @@ fn shared_dungeon_requires_ready_check_in_coop_but_allows_solo() {
     app.update();
     app.update();
 
-    assert!(app.world().resource::<ActiveDungeonRun>().dungeon_id.is_some());
+    assert!(app
+        .world()
+        .resource::<ActiveDungeonRun>()
+        .dungeon_id
+        .is_some());
 
     let _healer = spawn_member(
         &mut app,

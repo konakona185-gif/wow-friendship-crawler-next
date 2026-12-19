@@ -113,6 +113,10 @@ fn healer_archetype_heals_injured_ally_enemy() {
     advance_and_update(&mut app, 1.6);
     app.update();
 
-    let healed_hp = app.world().get::<HealthPool>(injured_ally).unwrap().current();
+    let healed_hp = app
+        .world()
+        .get::<HealthPool>(injured_ally)
+        .unwrap()
+        .current();
     assert!(healed_hp > 160.0);
 }

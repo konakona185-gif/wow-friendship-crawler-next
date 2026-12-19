@@ -198,10 +198,8 @@ fn class_restrictions_prerequisites_and_learned_state_are_enforced() {
         .get_mut::<KnownAbilities>(warrior)
         .unwrap()
         .learn(base_ability);
-    app.world_mut().write_message(ActivateAbilityRequest::new(
-        warrior,
-        advanced_ability,
-    ));
+    app.world_mut()
+        .write_message(ActivateAbilityRequest::new(warrior, advanced_ability));
     app.update();
 
     let outcomes = read_outcomes(&mut app);
@@ -278,8 +276,7 @@ fn target_faction_range_and_ground_location_validation_work() {
     app.world_mut()
         .write_message(ActivateAbilityRequest::new(caster, charge_like).with_target(ally));
     app.world_mut().write_message(
-        ActivateAbilityRequest::new(caster, ground_aoe)
-            .with_location(Vec3::new(14.0, 0.0, 0.0)),
+        ActivateAbilityRequest::new(caster, ground_aoe).with_location(Vec3::new(14.0, 0.0, 0.0)),
     );
     app.update();
 

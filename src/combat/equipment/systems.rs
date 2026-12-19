@@ -169,9 +169,11 @@ pub(in crate::combat) fn process_equipment_requests_system(
         };
 
         let removed = equipment.unequip(req.slot);
-        if let (Some(item), Some(inv), Some(database)) =
-            (removed.as_ref(), inventory.as_deref_mut(), database.as_deref())
-        {
+        if let (Some(item), Some(inv), Some(database)) = (
+            removed.as_ref(),
+            inventory.as_deref_mut(),
+            database.as_deref(),
+        ) {
             let _ = inv.add_item(item.clone(), 1, database);
         }
         outcomes.write(EquipmentOutcome {
@@ -221,7 +223,8 @@ pub(in crate::combat) fn sync_equipment_stats_and_abilities_system(
         }
 
         if let Some(attributes) = attributes.as_deref_mut() {
-            let mut all_stats: Vec<ContentId> = equipment.applied_modifiers.keys().cloned().collect();
+            let mut all_stats: Vec<ContentId> =
+                equipment.applied_modifiers.keys().cloned().collect();
             for stat in desired_modifiers.keys() {
                 if !all_stats.contains(stat) {
                     all_stats.push(stat.clone());
@@ -318,8 +321,7 @@ pub(in crate::combat) fn process_loot_rolls_system(
             .loot_tables()
             .filter(|table| table.dungeon_reward.as_ref() == Some(dungeon_id))
         {
-            for (player_index, (player_entity, mut inventory)) in
-                inventories.iter_mut().enumerate()
+            for (player_index, (player_entity, mut inventory)) in inventories.iter_mut().enumerate()
             {
                 let seed = ((index as u64 + 1) * 0x9E37_79B9) ^ (player_index as u64 + 17);
                 let rolled = roll_loot_table(table, *difficulty, seed);

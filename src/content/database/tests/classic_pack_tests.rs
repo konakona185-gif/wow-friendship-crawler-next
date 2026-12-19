@@ -302,4 +302,3 @@ fn classic_pack_validates_and_covers_all_nine_classic_classes() {
         vec![ContentId::new("classic_1_12_1:ability.arcane_shot").unwrap()]
     );
 }
-

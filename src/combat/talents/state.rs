@@ -81,10 +81,18 @@ impl Display for TalentAllocationError {
                 expected_class.as_str()
             ),
             Self::AlreadyAtMaxRank(id) => {
-                write!(formatter, "Il talento {} è già al grado massimo", id.as_str())
+                write!(
+                    formatter,
+                    "Il talento {} è già al grado massimo",
+                    id.as_str()
+                )
             }
             Self::NotAllocated(id) => {
-                write!(formatter, "Il talento {} non ha punti assegnati", id.as_str())
+                write!(
+                    formatter,
+                    "Il talento {} non ha punti assegnati",
+                    id.as_str()
+                )
             }
             Self::InsufficientTalentPoints {
                 required,
@@ -156,8 +164,12 @@ impl TalentAllocation {
     }
 
     pub fn effective_budget(&self, level: Option<u32>) -> u16 {
-        self.budget_override
-            .unwrap_or_else(|| level.map_or(CLASSIC_LEVEL_60_TALENT_POINTS, talent_point_budget_for_level))
+        self.budget_override.unwrap_or_else(|| {
+            level.map_or(
+                CLASSIC_LEVEL_60_TALENT_POINTS,
+                talent_point_budget_for_level,
+            )
+        })
     }
 
     pub fn rank(&self, talent_id: &ContentId) -> u8 {
@@ -323,7 +335,9 @@ impl TalentAllocation {
                     .tree_points_spent(&talent.tree, database)
                     .saturating_sub(removed_points);
                 if remaining_below_tier < other_talent.required_tree_points
-                    || adjusted_total < other_talent.required_tree_points + u16::from(other_rank) * u16::from(other_talent.points_per_rank)
+                    || adjusted_total
+                        < other_talent.required_tree_points
+                            + u16::from(other_rank) * u16::from(other_talent.points_per_rank)
                 {
                     return Err(TalentAllocationError::RequiredTreePointsBlocked {
                         tree: talent.tree.clone(),

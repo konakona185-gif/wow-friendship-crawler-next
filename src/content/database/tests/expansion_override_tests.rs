@@ -70,9 +70,7 @@ fn strict_pack_cannot_override_or_collide_across_kinds() {
         .register_pack(manifest("pack:other", &["pack:classic"]))
         .unwrap();
 
-    database
-        .register_resource(super::resource())
-        .unwrap();
+    database.register_resource(super::resource()).unwrap();
 
     let mut colliding_resource = super::resource();
     colliding_resource.metadata.pack_id = ContentId::new("pack:other").unwrap();
@@ -86,9 +84,7 @@ fn strict_pack_cannot_override_or_collide_across_kinds() {
 fn dynamic_content_reload_updates_or_preserves_database_transactionally() {
     let mut app = App::new();
     app.add_plugins(MinimalPlugins);
-    app.insert_resource(
-        ContentPackSources::default().with_source("classic", CLASSIC_PACK_RON),
-    );
+    app.insert_resource(ContentPackSources::default().with_source("classic", CLASSIC_PACK_RON));
     app.add_plugins(ContentPlugin);
 
     app.world_mut().write_message(ReloadContentPacksRequest);
@@ -108,17 +104,16 @@ fn dynamic_content_reload_updates_or_preserves_database_transactionally() {
     app.update();
 
     {
-        let mut reader = app.world_mut().resource_mut::<Messages<ContentPacksReloaded>>();
+        let mut reader = app
+            .world_mut()
+            .resource_mut::<Messages<ContentPacksReloaded>>();
         let events: Vec<_> = reader.drain().collect();
         assert_eq!(events.len(), 1);
         assert_eq!(events[0].pack_count, 2);
         assert_eq!(events[0].override_count, 1);
     }
 
-    let previous_count = app
-        .world()
-        .resource::<ContentDatabase>()
-        .content_count();
+    let previous_count = app.world().resource::<ContentDatabase>().content_count();
 
     {
         let mut sources = app.world_mut().resource_mut::<ContentPackSources>();

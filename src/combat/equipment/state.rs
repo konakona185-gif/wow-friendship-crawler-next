@@ -162,7 +162,11 @@ impl Inventory {
         Ok(())
     }
 
-    pub fn remove_item(&mut self, item: &ContentId, mut quantity: u16) -> Result<(), InventoryError> {
+    pub fn remove_item(
+        &mut self,
+        item: &ContentId,
+        mut quantity: u16,
+    ) -> Result<(), InventoryError> {
         if quantity == 0 {
             return Err(InventoryError::ZeroQuantity);
         }
@@ -233,9 +237,7 @@ impl Display for EquipmentError {
             Self::ClassRestricted => {
                 formatter.write_str("La classe del personaggio non può equipaggiare questo oggetto")
             }
-            Self::NotInInventory => {
-                formatter.write_str("L'oggetto non è presente nell'inventario")
-            }
+            Self::NotInInventory => formatter.write_str("L'oggetto non è presente nell'inventario"),
         }
     }
 }

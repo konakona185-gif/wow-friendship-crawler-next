@@ -17,13 +17,17 @@ fn loot_table_respects_difficulty_filter_and_guaranteed_drops() {
     let table = database.loot_table(&id("loot.deadmines_boss")).unwrap();
 
     let normal_drops = roll_loot_table(table, DungeonDifficulty::Normal, 42);
-    assert!(normal_drops.iter().any(|(item, _)| item == &id("item.cruel_barb")));
+    assert!(normal_drops
+        .iter()
+        .any(|(item, _)| item == &id("item.cruel_barb")));
     assert!(!normal_drops
         .iter()
         .any(|(item, _)| item == &id("item.vancleef_signet")));
 
     let heroic_drops = roll_loot_table(table, DungeonDifficulty::Heroic, 99);
-    assert!(heroic_drops.iter().any(|(item, _)| item == &id("item.cruel_barb")));
+    assert!(heroic_drops
+        .iter()
+        .any(|(item, _)| item == &id("item.cruel_barb")));
 }
 
 #[test]
@@ -42,12 +46,13 @@ fn completing_deadmines_awards_dungeon_loot_to_inventory() {
 
     let awarded = drain_loot(&mut app);
     assert_eq!(awarded.len(), 1);
-    assert!(app
-        .world()
-        .get::<Inventory>(player)
-        .unwrap()
-        .count_of(&id("item.cruel_barb"))
-        >= 1);
+    assert!(
+        app.world()
+            .get::<Inventory>(player)
+            .unwrap()
+            .count_of(&id("item.cruel_barb"))
+            >= 1
+    );
 
     app.world_mut().write_message(StartDungeonRunRequest {
         dungeon_id: id("dungeon.deadmines"),
@@ -76,10 +81,11 @@ fn completing_deadmines_awards_dungeon_loot_to_inventory() {
     assert!(app.world().resource::<ActiveDungeonRun>().completed);
     let awarded = drain_loot(&mut app);
     assert!(!awarded.is_empty());
-    assert!(app
-        .world()
-        .get::<Inventory>(player)
-        .unwrap()
-        .count_of(&id("item.cruel_barb"))
-        >= 2);
+    assert!(
+        app.world()
+            .get::<Inventory>(player)
+            .unwrap()
+            .count_of(&id("item.cruel_barb"))
+            >= 2
+    );
 }

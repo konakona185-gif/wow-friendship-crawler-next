@@ -4,8 +4,8 @@ use bevy::prelude::*;
 
 use crate::character::CharacterClass;
 use crate::combat::{
-    AbilityActivationFailure, AbilityActivationStage, AbilityInterruptReason, ActivateAbilityRequest,
-    ActiveAuras, ActiveCast, CombatResources, HealthPool, KnownAbilities,
+    AbilityActivationFailure, AbilityActivationStage, AbilityInterruptReason,
+    ActivateAbilityRequest, ActiveAuras, ActiveCast, CombatResources, HealthPool, KnownAbilities,
 };
 
 use super::{
@@ -199,7 +199,11 @@ fn classic_priest_mind_flay_and_renew_work_with_classic_pack() {
     app.world_mut()
         .write_message(ActivateAbilityRequest::new(priest, id("ability.mind_flay")));
     app.update();
-    assert!(app.world().get::<ActiveCast>(priest).unwrap().is_channeling());
+    assert!(app
+        .world()
+        .get::<ActiveCast>(priest)
+        .unwrap()
+        .is_channeling());
 
     app.world_mut()
         .resource_mut::<Time>()

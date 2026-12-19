@@ -86,32 +86,31 @@ pub(super) fn sync_fellowship_synergy_system(
         return;
     }
 
-    let snapshots: Vec<(Entity, Vec3, FellowshipRole)> = if has_registered_stats
-        && fellowship.member_count() >= 2
-    {
-        members
-            .iter()
-            .filter_map(|(entity, player_id, transform, role, pool, stats, _, _)| {
-                if !fellowship.contains(*player_id) {
-                    return None;
-                }
-                let alive = pool
-                    .map(HealthPool::current)
-                    .or_else(|| stats.map(|s| s.current_health))
-                    .is_some_and(|hp| hp > 0.0);
-                if !alive {
-                    return None;
-                }
-                Some((
-                    entity,
-                    transform.translation,
-                    role.copied().unwrap_or(FellowshipRole::Dps),
-                ))
-            })
-            .collect()
-    } else {
-        Vec::new()
-    };
+    let snapshots: Vec<(Entity, Vec3, FellowshipRole)> =
+        if has_registered_stats && fellowship.member_count() >= 2 {
+            members
+                .iter()
+                .filter_map(|(entity, player_id, transform, role, pool, stats, _, _)| {
+                    if !fellowship.contains(*player_id) {
+                        return None;
+                    }
+                    let alive = pool
+                        .map(HealthPool::current)
+                        .or_else(|| stats.map(|s| s.current_health))
+                        .is_some_and(|hp| hp > 0.0);
+                    if !alive {
+                        return None;
+                    }
+                    Some((
+                        entity,
+                        transform.translation,
+                        role.copied().unwrap_or(FellowshipRole::Dps),
+                    ))
+                })
+                .collect()
+        } else {
+            Vec::new()
+        };
 
     let range_sq = FELLOWSHIP_SYNERGY_RANGE * FELLOWSHIP_SYNERGY_RANGE;
 

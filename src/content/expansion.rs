@@ -25,10 +25,7 @@ impl ClassDefinition {
             .map_err(ExpansionValidationError::InvalidMetadata)?;
 
         if self.allowed_roles.is_empty()
-            || self
-                .allowed_roles
-                .iter()
-                .any(|role| role.trim().is_empty())
+            || self.allowed_roles.iter().any(|role| role.trim().is_empty())
         {
             return Err(ExpansionValidationError::InvalidRoles);
         }
@@ -105,10 +102,7 @@ pub struct FormulaStatTerm {
 
 impl FormulaStatTerm {
     pub fn validate(&self) -> Result<(), ExpansionValidationError> {
-        if !self.coefficient.is_finite()
-            || !self.exponent.is_finite()
-            || self.exponent < 0.0
-        {
+        if !self.coefficient.is_finite() || !self.exponent.is_finite() || self.exponent < 0.0 {
             return Err(ExpansionValidationError::InvalidFormula);
         }
         Ok(())

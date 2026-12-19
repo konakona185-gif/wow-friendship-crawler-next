@@ -233,7 +233,10 @@ impl ContentDatabase {
         Ok(())
     }
 
-    pub fn register_class(&mut self, class_def: ClassDefinition) -> Result<(), ContentDatabaseError> {
+    pub fn register_class(
+        &mut self,
+        class_def: ClassDefinition,
+    ) -> Result<(), ContentDatabaseError> {
         class_def
             .validate()
             .map_err(ContentDatabaseError::InvalidExpansionDefinition)?;
@@ -323,7 +326,10 @@ impl ContentDatabase {
             return Some((ContentSlotKind::Creature, entry.metadata.pack_id.clone()));
         }
         if let Some(entry) = self.damage_schools.get(id) {
-            return Some((ContentSlotKind::DamageSchool, entry.metadata.pack_id.clone()));
+            return Some((
+                ContentSlotKind::DamageSchool,
+                entry.metadata.pack_id.clone(),
+            ));
         }
         if let Some(entry) = self.combat_attributes.get(id) {
             return Some((

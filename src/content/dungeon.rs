@@ -311,7 +311,9 @@ impl Display for DungeonValidationError {
                 formatter.write_str("Le soglie delle fasi boss devono essere decrescenti")
             }
             Self::InvalidSpawnOffset => formatter.write_str("Offset o raggio di spawn non validi"),
-            Self::EmptyEncounterId => formatter.write_str("L'ID dell'incontro non può essere vuoto"),
+            Self::EmptyEncounterId => {
+                formatter.write_str("L'ID dell'incontro non può essere vuoto")
+            }
             Self::EmptyEncounterGroup => {
                 formatter.write_str("Ogni gruppo d'incontro deve contenere almeno un nemico")
             }

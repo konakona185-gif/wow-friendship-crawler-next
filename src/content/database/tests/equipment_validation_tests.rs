@@ -49,7 +49,9 @@ fn test_loot_table() -> LootTableDefinition {
 #[test]
 fn valid_item_and_loot_table_pass_database_validation() {
     let mut database = database_with_classic_pack();
-    database.register_combat_attribute(combat_attribute()).unwrap();
+    database
+        .register_combat_attribute(combat_attribute())
+        .unwrap();
     database.register_item(test_item()).unwrap();
     database.register_loot_table(test_loot_table()).unwrap();
 

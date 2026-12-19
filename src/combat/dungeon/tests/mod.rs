@@ -6,9 +6,7 @@ use std::time::Duration;
 use bevy::prelude::*;
 
 use crate::character::{CharacterBuild, CharacterClass, CharacterRace};
-use crate::combat::{
-    CombatAttributes, CombatLevel, CombatPlugin, CombatStats, HealthPool, Target,
-};
+use crate::combat::{CombatAttributes, CombatLevel, CombatPlugin, CombatStats, HealthPool, Target};
 use crate::content::{ContentDatabase, ContentId, ContentPackLoader};
 use crate::player::{Character, CharacterCommand, FellowshipRole};
 

@@ -45,9 +45,10 @@ impl ContentPackRegistry {
         if overriding_pack == existing_pack {
             return false;
         }
-        let (Some(overriding), Some(existing)) =
-            (self.packs.get(overriding_pack), self.packs.get(existing_pack))
-        else {
+        let (Some(overriding), Some(existing)) = (
+            self.packs.get(overriding_pack),
+            self.packs.get(existing_pack),
+        ) else {
             return false;
         };
 

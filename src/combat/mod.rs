@@ -68,8 +68,8 @@ pub use enemy::{EnemyAbilityPlan, EnemyCombatProfile};
 #[allow(unused_imports)]
 pub use equipment::{
     roll_loot_table, EquipItemRequest, Equipment, EquipmentError, EquipmentOutcome,
-    EquipmentSlotKey, Inventory, InventoryError, InventoryItemStack, LootAwarded,
-    RollLootRequest, UnequipItemRequest, DEFAULT_INVENTORY_SLOTS,
+    EquipmentSlotKey, Inventory, InventoryError, InventoryItemStack, LootAwarded, RollLootRequest,
+    UnequipItemRequest, DEFAULT_INVENTORY_SLOTS,
 };
 pub(crate) use summon::SummonCombatProfile;
 #[allow(unused_imports)]

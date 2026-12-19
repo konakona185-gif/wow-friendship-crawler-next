@@ -113,10 +113,7 @@ pub(super) fn setup_app(database: ContentDatabase) -> App {
 pub(super) fn single_resource(resource: &str, current: f32, maximum: f32) -> CombatResources {
     let mut resources = CombatResources::default();
     resources
-        .insert(
-            id(resource),
-            ResourcePool::new(current, maximum).unwrap(),
-        )
+        .insert(id(resource), ResourcePool::new(current, maximum).unwrap())
         .unwrap();
     resources
 }

@@ -138,11 +138,19 @@ pub(in crate::combat) fn sync_talent_effects_and_unlocks_system(
 
         match subscriptions {
             Some(mut subscriptions) => {
-                reconcile_effect_subscriptions(&mut subscriptions, previous_effects, &desired_effects);
+                reconcile_effect_subscriptions(
+                    &mut subscriptions,
+                    previous_effects,
+                    &desired_effects,
+                );
             }
             None if !desired_effects.is_empty() => {
                 let mut subscriptions = CombatEffectSubscriptions::default();
-                reconcile_effect_subscriptions(&mut subscriptions, previous_effects, &desired_effects);
+                reconcile_effect_subscriptions(
+                    &mut subscriptions,
+                    previous_effects,
+                    &desired_effects,
+                );
                 commands.entity(entity).insert(subscriptions);
             }
             _ => {}
