@@ -102,6 +102,8 @@ fn expiration_runtime_app() -> App {
             version: "1.0.0".to_string(),
             description: String::new(),
             dependencies: Vec::new(),
+            priority: 0,
+            override_policy: crate::content::PackOverridePolicy::Strict,
         })
         .unwrap();
 
@@ -164,6 +166,8 @@ fn periodic_runtime_app() -> App {
             version: "1.0.0".to_string(),
             description: String::new(),
             dependencies: Vec::new(),
+            priority: 0,
+            override_policy: crate::content::PackOverridePolicy::Strict,
         })
         .unwrap();
 
@@ -262,6 +266,8 @@ fn aura_reactive_runtime_app(trigger: EffectTrigger) -> App {
             version: "1.0.0".to_string(),
             description: String::new(),
             dependencies: Vec::new(),
+            priority: 0,
+            override_policy: crate::content::PackOverridePolicy::Strict,
         })
         .unwrap();
 
