@@ -89,16 +89,6 @@ fn classic_rogue_relentless_strikes_and_kick_work_together() {
     let database = base_database();
     let mut app = setup_app(database);
     let enemy = spawn_enemy(&mut app, Vec3::new(2.0, 0.0, 0.0), 1000.0);
-    app.world_mut().entity_mut(enemy).insert(
-        crate::combat::ActiveCast::new_cast(
-            id("ability.fireball"),
-            None,
-            None,
-            3.0,
-            Some(Vec3::new(2.0, 0.0, 0.0)),
-        )
-        .unwrap(),
-    );
 
     let rogue = spawn_player_with_resource(
         &mut app,
@@ -136,15 +126,32 @@ fn classic_rogue_relentless_strikes_and_kick_work_together() {
         40.0
     );
 
+    // Il cast nemico viene creato solo ora: deve essere valido e avere
+    // il Rogue come bersaglio, altrimenti il sistema lo annulla prima di Kick.
+    app.world_mut().entity_mut(enemy).insert(
+        ActiveCast::new_cast(
+            id("ability.fireball"),
+            Some(rogue),
+            None,
+            3.0,
+            Some(Vec3::new(2.0, 0.0, 0.0)),
+        )
+        .unwrap(),
+    );
+
+    assert!(app.world().get::<ActiveCast>(enemy).is_some());
+
     app.world_mut()
         .write_message(ActivateAbilityRequest::new(rogue, kick).with_target(enemy));
     app.update();
+
     let outcomes = read_outcomes(&mut app);
     assert_eq!(
         outcomes.last().unwrap().result,
         Ok(AbilityActivationStage::ExecutedInstant)
     );
     assert!(app.world().get::<ActiveCast>(enemy).is_none());
+
     let interrupts = read_interrupts(&mut app);
     assert_eq!(interrupts.len(), 1);
     assert_eq!(interrupts[0].caster, enemy);
@@ -188,6 +195,7 @@ fn classic_priest_mind_flay_and_renew_work_with_classic_pack() {
     app.world_mut()
         .write_message(ActivateAbilityRequest::new(priest, id("ability.renew")).with_target(ally));
     app.update();
+
     assert_eq!(
         app.world()
             .get::<ActiveAuras>(ally)
@@ -199,6 +207,7 @@ fn classic_priest_mind_flay_and_renew_work_with_classic_pack() {
     app.world_mut()
         .write_message(ActivateAbilityRequest::new(priest, id("ability.mind_flay")));
     app.update();
+
     assert!(app
         .world()
         .get::<ActiveCast>(priest)
@@ -208,6 +217,13 @@ fn classic_priest_mind_flay_and_renew_work_with_classic_pack() {
     app.world_mut()
         .resource_mut::<Time>()
         .advance_by(Duration::from_secs(3));
+    app.update();
+
+    // Il tick di Renew viene trasformato in effetto pendente dal dispatcher
+    // alla fine dell'aggiornamento precedente. Ora lo eseguiamo.
+    app.world_mut()
+        .resource_mut::<Time>()
+        .advance_by(Duration::ZERO);
     app.update();
 
     assert!(app.world().get::<ActiveCast>(priest).is_none());
