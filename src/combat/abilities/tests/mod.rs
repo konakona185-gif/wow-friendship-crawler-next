@@ -106,15 +106,14 @@ pub(super) fn setup_app(database: ContentDatabase) -> App {
     let mut app = App::new();
     app.insert_resource(database)
         .insert_resource(Time::<()>::default())
+        .add_message::<crate::interaction::WorldObjectClicked>()
         .add_plugins(CombatPlugin);
     app
 }
 
 pub(super) fn single_resource(resource: &str, current: f32, maximum: f32) -> CombatResources {
     let mut resources = CombatResources::default();
-    resources
-        .insert(id(resource), ResourcePool::new(current, maximum).unwrap())
-        .unwrap();
+    resources.insert(id(resource), ResourcePool::new(current, maximum).unwrap());
     resources
 }
 
