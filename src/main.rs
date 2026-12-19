@@ -697,9 +697,7 @@ fn warrior_starting_resources() -> CombatResources {
     let rage_id = ContentId::new("classic_1_12_1:resource.rage")
         .expect("Identificativo risorsa Rage non valido.");
     let pool = ResourcePool::new(0.0, 100.0).expect("Pool Rage iniziale non valida.");
-    resources
-        .insert(rage_id, pool)
-        .expect("Inserimento pool Rage iniziale fallito.");
+    let _ = resources.insert(rage_id, pool);
     resources
 }
 
