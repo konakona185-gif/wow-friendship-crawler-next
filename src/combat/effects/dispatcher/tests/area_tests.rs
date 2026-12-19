@@ -1,3 +1,4 @@
+
 use super::*;
 
 #[test]
@@ -245,6 +246,8 @@ fn reactive_area_effects_from_ally_summon_respect_both_factions_end_to_end() {
             version: "1.0.0".to_string(),
             description: String::new(),
             dependencies: Vec::new(),
+            priority: 0,
+            override_policy: crate::content::PackOverridePolicy::Strict,
         })
         .unwrap();
 
@@ -422,6 +425,8 @@ fn periodic_area_effect_scales_each_enemy_by_stack_count() {
             version: "1.0.0".to_string(),
             description: String::new(),
             dependencies: Vec::new(),
+            priority: 0,
+            override_policy: crate::content::PackOverridePolicy::Strict,
         })
         .unwrap();
 
@@ -560,6 +565,8 @@ fn periodic_area_targeting_uses_health_pool_as_authoritative_alive_state() {
             version: "1.0.0".to_string(),
             description: String::new(),
             dependencies: Vec::new(),
+            priority: 0,
+            override_policy: crate::content::PackOverridePolicy::Strict,
         })
         .unwrap();
 
