@@ -1,24 +1,89 @@
-# wow-friendship-crawler
+# WoW Friendship Crawler
 
-Gioco cooperativo in Rust e Bevy 0.18.1 (`fellowship_wow_crawler`) basato su un'architettura data-driven a pacchetti RON, con sistemi modulari per combattimento, abilità, aure, talenti, dungeon, archetipi nemici, fasi boss, equipaggiamento, loot, Fellowship cooperativa e reload transazionale multi-pack.
+Action RPG cooperativo in terza persona, sviluppato in Rust con Bevy. Il progetto combina combattimento ispirato a World of Warcraft Classic, dungeon cooperativi, classi, abilità, talenti e contenuti modulari.
+
+L'obiettivo è realizzare un gioco autonomo, multiplayer-first, giocabile anche in single-player. Non è una ricostruzione del client o del server originale di World of Warcraft.
+
+## Tecnologie
+
+- **Rust** — linguaggio di programmazione.
+- **Bevy 0.18.1** — game engine.
+- **Avian3D 0.6** — fisica.
+- **Bevy Landmass** — navigazione.
+- **RON e Serde** — definizione e caricamento dei contenuti.
+
+## Caratteristiche del progetto
+
+Il progetto è organizzato per domini funzionali e comprende già una base tecnica per:
+
+- Movimento e telecamera in terza persona.
+- Personaggi, razze, classi e statistiche.
+- Combattimento, danni e mitigazione.
+- Abilità attive e passive.
+- Aure, effetti e risorse.
+- Intelligenza artificiale dei nemici.
+- Aggro e threat.
+- Dungeon e incontri con boss.
+- Talenti e configurazioni.
+- Equipaggiamento, inventario e loot.
+- Summon.
+- Fellowship e gestione dei gruppi cooperativi.
+- Caricamento di contenuti modulari tramite pack RON.
+
+I sistemi sono in fase di integrazione e sviluppo: la loro presenza nel codice non implica che tutte le funzionalità siano già disponibili in un'esperienza di gioco completa.
+
+## Contenuti
+
+Il progetto utilizza pacchetti di contenuti separati dal runtime.
+
+Attualmente sono presenti:
+
+- `classic_1_12_1.ron` — contenuti di riferimento basati su WoW Classic 1.12.1.
+- `ascended_expansion.ron` — contenuti aggiuntivi e sperimentali, utilizzati per verificare l'estensibilità del sistema.
+
+L'architettura è progettata per supportare nuove classi, abilità, effetti, statistiche, nemici, dungeon e contenuti originali senza vincolare il gioco a una singola versione di riferimento.
 
 ## Struttura del repository
 
-- `Cargo.toml` — manifest Rust (`fellowship_wow_crawler`, Bevy 0.18.1, Avian3D, Recast, Benilla).
-- `src/` — 179 moduli Rust organizzati per dominio (`character`, `combat`, `content`, `fellowship`, `navigation`, `player`, ecc.).
-- `content/packs/` — pacchetti dati RON:
-  - `classic_1_12_1.ron`: base Classic 1.12.1 (10 scuole danno, 10 attributi, 3 risorse, 5 creature, 160 effetti, 7 aure, 31 abilità, 27 alberi talenti, 189 talenti, 4 archetipi nemici, dungeon `deadmines`, 3 oggetti, 1 loot table).
-  - `ascended_expansion.ron`: esempio di espansione multi-pack con override controllato (`heroic_strike`), nuova classe `chronomancer`, specializzazione `temporal_weaver` e formula `paradox_bolt_scaling`.
-- `.github/workflows/build.yml` — workflow CI per controllo formattazione, `cargo check --all-targets`, compilazione release, test unitari, avvio headless (`CI=true`) e upload artifact Linux/Windows.
-- `CODEX_PROGRESS.md` e `.github/workflows/benilla-classic-pipeline-revised-v3.md` — documentazione di continuità e roadmap progettuale (Fasi 4–11).
-- `GITHUB_UPLOAD.md` — istruzioni esatte su cosa caricare e cosa escludere su una nuova repository GitHub (esclusi `target/` e i file Vite esterni).
+```text
+.
+├── .github/
+│   └── workflows/
+├── content/
+│   └── packs/
+├── src/
+│   ├── camera/
+│   ├── character/
+│   ├── combat/
+│   ├── content/
+│   ├── fellowship/
+│   ├── interaction/
+│   ├── movement/
+│   ├── navigation/
+│   └── player/
+├── Cargo.toml
+├── Cargo.lock
+└── README.md
+```
 
-## Stato attuale (Fasi 4–11)
+La struttura effettiva può evolvere durante lo sviluppo.
 
-- Architettura e sistemi completati fino alla Fase 11 (combattimento, talenti, dungeon, loot, Fellowship, multi-pack/override/reload, pulizia warning e fast-path allocazioni).
-- I pacchetti RON contengono il set base rappresentativo per validare tutti i sistemi e i test; nuovi dungeon, abilità, talenti e loot possono essere aggiunti direttamente nei file `.ron`.
-- Dopo il push su `main`, eseguire GitHub Actions (`build.yml`) per la verifica completa di formattazione, compilazione, test e smoke test headless su Linux e Windows.
+## Sviluppo
 
-## Formattazione automatica su GitHub Actions
+Il progetto è attualmente in sviluppo attivo.
 
-Se un controllo `cargo fmt --all -- --check` fallisce, puoi lanciare manualmente il workflow **Controllo, Compila, Testa ed Esporta Eseguibile** dalla scheda **Actions** con l'opzione `format_rust: true` sul branch `main` o `refactor/src-domain-layout`.
+Le priorità sono:
+
+1. Realizzare una prima esperienza di gioco completa e giocabile.
+2. Integrare il combattimento con personaggi, nemici e dungeon.
+3. Sviluppare il multiplayer cooperativo.
+4. Completare classi, abilità, talenti e contenuti.
+5. Ampliare progressivamente dungeon, boss e sistemi di gioco.
+
+## Build e verifiche
+
+Il repository include un workflow GitHub Actions per le verifiche automatiche del progetto, tra cui formattazione, compilazione, test e controlli headless sulle piattaforme supportate.
+
+## Licenza
+
+La licenza e le condizioni di distribuzione del progetto saranno definite separatamente.
