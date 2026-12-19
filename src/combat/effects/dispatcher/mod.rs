@@ -44,7 +44,10 @@ pub(in crate::combat) fn dispatch_combat_events(
     mut event_queue: ResMut<CombatEventQueue>,
     database: Res<ContentDatabase>,
     mut pending: ResMut<PendingCombatEffects>,
-    subscribers: Query<(Option<&CombatEffectSubscriptions>, Option<&CombatAttributes>)>,
+    subscribers: Query<(
+        Option<&CombatEffectSubscriptions>,
+        Option<&CombatAttributes>,
+    )>,
     combatants: Query<
         (
             Entity,
