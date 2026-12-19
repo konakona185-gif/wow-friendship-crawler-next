@@ -61,7 +61,7 @@ fn database_rejects_duplicate_ids_between_auras_and_other_content_types() {
 
     assert_eq!(
         database.register_aura(aura),
-        Err(ContentDatabaseError::DuplicateContent(
+        Err(ContentDatabaseError::CrossKindOverride(
             ContentId::new("classic:effect.strike").unwrap()
         ))
     );
@@ -151,7 +151,7 @@ fn database_rejects_duplicate_combat_attribute_ids() {
 
     assert_eq!(
         database.register_combat_attribute(attribute),
-        Err(ContentDatabaseError::DuplicateContent(
+        Err(ContentDatabaseError::CrossKindOverride(
             ContentId::new("classic:effect.strike").unwrap()
         ))
     );
@@ -169,7 +169,7 @@ fn database_rejects_duplicate_resource_ids() {
 
     assert_eq!(
         database.register_resource(resource),
-        Err(ContentDatabaseError::DuplicateContent(
+        Err(ContentDatabaseError::CrossKindOverride(
             ContentId::new("classic:effect.strike").unwrap()
         ))
     );
@@ -199,7 +199,7 @@ fn database_rejects_duplicate_ids_across_content_types() {
 
     assert_eq!(
         database.register_ability(ability),
-        Err(ContentDatabaseError::DuplicateContent(
+        Err(ContentDatabaseError::CrossKindOverride(
             ContentId::new("classic:effect.strike").unwrap()
         ))
     );
