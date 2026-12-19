@@ -1,0 +1,400 @@
+(
+    manifest: (
+        id: "pack:ascended_expansion",
+        name: "Ascended Expansion",
+        version: "1.0.0",
+        description: "Espansione modulare che estende Classic 1.12.1 con nuova classe, risorsa, formule e override controllati.",
+        dependencies: ["pack:classic_1_12_1"],
+        priority: 10,
+        override_policy: override_dependencies,
+    ),
+
+    damage_schools: [
+        (
+            metadata: (
+                id: "ascension:school.chronoshadow",
+                pack_id: "pack:ascended_expansion",
+                name: "Chronoshadow",
+                description: "Danni temporali compositi Shadow, Frost e Arcane.",
+                icon: None,
+                tags: ["ascension", "composite", "chronomancer"],
+            ),
+            mitigation: (
+                type: composite,
+                parameters: (
+                    components: [
+                        (
+                            type: resistance,
+                            parameters: (
+                                stat: "classic_1_12_1:stat.shadow_resistance",
+                            ),
+                        ),
+                        (
+                            type: resistance,
+                            parameters: (
+                                stat: "classic_1_12_1:stat.frost_resistance",
+                            ),
+                        ),
+                        (
+                            type: resistance,
+                            parameters: (
+                                stat: "classic_1_12_1:stat.arcane_resistance",
+                            ),
+                        ),
+                    ],
+                ),
+            ),
+        ),
+    ],
+
+    combat_attributes: [
+        (
+            metadata: (
+                id: "ascension:stat.temporal_haste",
+                pack_id: "pack:ascended_expansion",
+                name: "Temporal Haste",
+                description: "Frazione di accelerazione temporale usata dalle abilità Chronomancer.",
+                icon: None,
+                tags: ["ascension", "haste", "chronomancer"],
+            ),
+            value_kind: percentage_fraction,
+        ),
+    ],
+
+    resources: [
+        (
+            metadata: (
+                id: "ascension:resource.paradox",
+                pack_id: "pack:ascended_expansion",
+                name: "Paradox",
+                description: "Risorsa temporale primaria del Chronomancer.",
+                icon: None,
+                tags: ["ascension", "chronomancer"],
+            ),
+        ),
+    ],
+
+    effects: [
+        (
+            metadata: (
+                id: "classic_1_12_1:effect.heroic_strike",
+                pack_id: "pack:ascended_expansion",
+                name: "Heroic Strike (Ascended)",
+                description: "Override bilanciato di Heroic Strike per la modalità Ascended.",
+                icon: None,
+                tags: ["warrior", "override", "ascended"],
+            ),
+            trigger: on_cast,
+            target: (
+                type: selected_target,
+            ),
+            kind: (
+                type: damage,
+                parameters: (
+                    amount: (
+                        base: 180.0,
+                        scaling: [
+                            (
+                                stat: "classic_1_12_1:stat.attack_power",
+                                coefficient: 0.55,
+                            ),
+                        ],
+                    ),
+                    school: "classic_1_12_1:school.physical",
+                ),
+            ),
+        ),
+        (
+            metadata: (
+                id: "ascension:effect.paradox_bolt",
+                pack_id: "pack:ascended_expansion",
+                name: "Paradox Bolt",
+                description: "Infligge danni Chronoshadow istantanei.",
+                icon: None,
+                tags: ["ascension", "chronomancer", "damage"],
+            ),
+            trigger: on_cast,
+            target: (
+                type: selected_target,
+            ),
+            kind: (
+                type: damage,
+                parameters: (
+                    amount: (
+                        base: 150.0,
+                        scaling: [
+                            (
+                                stat: "classic_1_12_1:stat.spell_power",
+                                coefficient: 0.85,
+                            ),
+                            (
+                                stat: "ascension:stat.temporal_haste",
+                                coefficient: 200.0,
+                            ),
+                        ],
+                    ),
+                    school: "ascension:school.chronoshadow",
+                ),
+            ),
+        ),
+        (
+            metadata: (
+                id: "ascension:effect.temporal_mend",
+                pack_id: "pack:ascended_expansion",
+                name: "Temporal Mend",
+                description: "Riavvolge le ferite del bersaglio alleato.",
+                icon: None,
+                tags: ["ascension", "chronomancer", "heal"],
+            ),
+            trigger: on_cast,
+            target: (
+                type: selected_target,
+            ),
+            kind: (
+                type: heal,
+                parameters: (
+                    amount: (
+                        base: 180.0,
+                        scaling: [
+                            (
+                                stat: "classic_1_12_1:stat.healing_power",
+                                coefficient: 0.65,
+                            ),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+    ],
+
+    abilities: [
+        (
+            metadata: (
+                id: "ascension:ability.paradox_bolt",
+                pack_id: "pack:ascended_expansion",
+                name: "Paradox Bolt",
+                description: "Proietta un dardo di energia temporale contro il bersaglio ostile.",
+                icon: None,
+                tags: ["ascension", "chronomancer", "damage"],
+            ),
+            activation: (
+                type: instant,
+            ),
+            targeting: hostile_unit,
+            range: (
+                min_range: 0.0,
+                max_range: 35.0,
+            ),
+            cooldown_seconds: 1.5,
+            costs: [
+                (
+                    resource: "ascension:resource.paradox",
+                    amount: 20.0,
+                ),
+            ],
+            effects: [
+                "ascension:effect.paradox_bolt",
+            ],
+            class_restrictions: [
+                "ascension:class.chronomancer",
+            ],
+            prerequisites: [],
+        ),
+        (
+            metadata: (
+                id: "ascension:ability.temporal_mend",
+                pack_id: "pack:ascended_expansion",
+                name: "Temporal Mend",
+                description: "Ripristina la salute di un alleato invertendo il flusso del tempo.",
+                icon: None,
+                tags: ["ascension", "chronomancer", "heal"],
+            ),
+            activation: (
+                type: cast,
+                parameters: (
+                    cast_time_seconds: 1.5,
+                ),
+            ),
+            targeting: friendly_unit,
+            range: (
+                min_range: 0.0,
+                max_range: 40.0,
+            ),
+            cooldown_seconds: 2.0,
+            costs: [
+                (
+                    resource: "ascension:resource.paradox",
+                    amount: 15.0,
+                ),
+            ],
+            effects: [
+                "ascension:effect.temporal_mend",
+            ],
+            class_restrictions: [
+                "ascension:class.chronomancer",
+            ],
+            prerequisites: [],
+        ),
+    ],
+
+    talent_trees: [
+        (
+            metadata: (
+                id: "ascension:tree.chronomancer_weaver",
+                pack_id: "pack:ascended_expansion",
+                name: "Temporal Weaver",
+                description: "Specializzazione dedicata al controllo del tempo e alla guarigione.",
+                icon: None,
+                tags: ["ascension", "chronomancer"],
+            ),
+            class: "ascension:class.chronomancer",
+            display_order: 0,
+            talents: [
+                "ascension:talent.time_dilution",
+            ],
+        ),
+    ],
+
+    talents: [
+        (
+            metadata: (
+                id: "ascension:talent.time_dilution",
+                pack_id: "pack:ascended_expansion",
+                name: "Time Dilution",
+                description: "Potenzia le abilità temporali del Chronomancer.",
+                icon: None,
+                tags: ["ascension", "chronomancer"],
+            ),
+            tree: "ascension:tree.chronomancer_weaver",
+            position: (
+                row: 0,
+                column: 0,
+            ),
+            required_tree_points: 0,
+            points_per_rank: 1,
+            prerequisites: [],
+            ranks: [
+                (
+                    rank: 1,
+                    effects: [
+                        "ascension:effect.temporal_mend",
+                    ],
+                    unlocks: [
+                        "ascension:ability.temporal_mend",
+                    ],
+                ),
+            ],
+        ),
+    ],
+
+    items: [
+        (
+            metadata: (
+                id: "ascension:item.hourglass_of_eternity",
+                pack_id: "pack:ascended_expansion",
+                name: "Hourglass of Eternity",
+                description: "Reliquia temporale che amplifica potere magico e accelerazione.",
+                icon: None,
+                tags: ["ascension", "trinket", "chronomancer"],
+            ),
+            slot: trinket,
+            rarity: epic,
+            item_level: 70,
+            required_level: 60,
+            class_restrictions: [
+                "ascension:class.chronomancer",
+            ],
+            modifiers: [
+                (
+                    stat: "classic_1_12_1:stat.spell_power",
+                    amount: 32.0,
+                ),
+                (
+                    stat: "ascension:stat.temporal_haste",
+                    amount: 0.08,
+                ),
+            ],
+            affixes: [],
+            passive_effects: [],
+            granted_abilities: [
+                "ascension:ability.paradox_bolt",
+            ],
+            max_stack: 1,
+        ),
+    ],
+
+    classes: [
+        (
+            metadata: (
+                id: "ascension:class.chronomancer",
+                pack_id: "pack:ascended_expansion",
+                name: "Chronomancer",
+                description: "Incantatore del tempo capace di danneggiare e curare manipolando il flusso temporale.",
+                icon: None,
+                tags: ["ascension", "class"],
+            ),
+            primary_resource: "ascension:resource.paradox",
+            secondary_resources: [],
+            base_abilities: [
+                "ascension:ability.paradox_bolt",
+                "ascension:ability.temporal_mend",
+            ],
+            talent_trees: [
+                "ascension:tree.chronomancer_weaver",
+            ],
+            allowed_roles: ["Dps", "Healer"],
+        ),
+    ],
+
+    specializations: [
+        (
+            metadata: (
+                id: "ascension:spec.temporal_weaver",
+                pack_id: "pack:ascended_expansion",
+                name: "Temporal Weaver",
+                description: "Specializzazione ibrida DPS/Healer del Chronomancer.",
+                icon: None,
+                tags: ["ascension", "specialization"],
+            ),
+            class_id: "ascension:class.chronomancer",
+            talent_tree: "ascension:tree.chronomancer_weaver",
+            role: "Healer",
+            keystone_abilities: [
+                "ascension:ability.paradox_bolt",
+                "ascension:ability.temporal_mend",
+            ],
+            passive_effects: [
+                "ascension:effect.temporal_mend",
+            ],
+        ),
+    ],
+
+    formulas: [
+        (
+            metadata: (
+                id: "ascension:formula.paradox_bolt_scaling",
+                pack_id: "pack:ascended_expansion",
+                name: "Paradox Bolt Scaling",
+                description: "Formula di scaling di Paradox Bolt basata su livello, spell power e temporal haste.",
+                icon: None,
+                tags: ["ascension", "formula", "chronomancer"],
+            ),
+            base_value: 150.0,
+            level_coefficient: 2.5,
+            stat_terms: [
+                (
+                    stat: "classic_1_12_1:stat.spell_power",
+                    coefficient: 0.85,
+                    exponent: 1.0,
+                ),
+                (
+                    stat: "ascension:stat.temporal_haste",
+                    coefficient: 200.0,
+                    exponent: 1.0,
+                ),
+            ],
+            min_value: Some(150.0),
+            max_value: Some(1500.0),
+        ),
+    ],
+)
