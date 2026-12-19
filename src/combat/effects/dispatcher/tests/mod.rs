@@ -131,6 +131,8 @@ fn runtime_test_application(trigger: EffectTrigger) -> (App, ContentId) {
             version: "1.0.0".to_string(),
             description: String::new(),
             dependencies: Vec::new(),
+            priority: 0,
+            override_policy: crate::content::PackOverridePolicy::Strict,
         })
         .unwrap();
 
