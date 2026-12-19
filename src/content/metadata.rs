@@ -23,10 +23,6 @@ impl ContentMetadata {
             return Err(ContentMetadataError::InvalidPackNamespace);
         }
 
-        if self.id.namespace() != self.pack_id.local_id() {
-            return Err(ContentMetadataError::MismatchedContentNamespace);
-        }
-
         if self.name.trim().is_empty() {
             return Err(ContentMetadataError::EmptyName);
         }
@@ -106,14 +102,11 @@ mod tests {
     }
 
     #[test]
-    fn metadata_rejects_mismatched_content_namespace() {
+    fn metadata_accepts_different_content_namespace() {
         let mut metadata = valid_metadata();
         metadata.id = ContentId::new("custom:shadow_assault").unwrap();
 
-        assert_eq!(
-            metadata.validate(),
-            Err(ContentMetadataError::MismatchedContentNamespace)
-        );
+        assert!(metadata.validate().is_ok());
     }
 
     #[test]
