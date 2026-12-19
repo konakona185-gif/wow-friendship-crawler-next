@@ -138,9 +138,11 @@ pub(super) fn spawn_player_with_resource(
 ) -> Entity {
     let race = match class {
         CharacterClass::Druid => CharacterRace::NightElf,
+        CharacterClass::Hunter => CharacterRace::NightElf,
         CharacterClass::Shaman => CharacterRace::Orc,
         _ => CharacterRace::Human,
     };
+
     app.world_mut()
         .spawn((
             Character,
