@@ -29,6 +29,7 @@ pub(super) fn setup_app() -> App {
     let mut app = App::new();
     app.insert_resource(classic_database())
         .insert_resource(Time::<()>::default())
+        .add_message::<crate::interaction::WorldObjectClicked>()
         .add_plugins((CombatPlugin, FellowshipPlugin));
     app
 }
