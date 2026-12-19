@@ -97,6 +97,15 @@ fn dynamic_content_reload_updates_or_preserves_database_transactionally() {
         .is_some());
 
     {
+        let mut reader = app
+            .world_mut()
+            .resource_mut::<Messages<ContentPacksReloaded>>();
+        let events: Vec<_> = reader.drain().collect();
+        assert_eq!(events.len(), 1);
+        assert_eq!(events[0].pack_count, 1);
+    }
+
+    {
         let mut sources = app.world_mut().resource_mut::<ContentPackSources>();
         sources.push_source("ascended", ASCENDED_PACK_RON);
     }
