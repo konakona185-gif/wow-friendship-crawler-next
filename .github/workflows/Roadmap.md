@@ -1,79 +1,148 @@
-# ROADMAP — WoW Friendship Crawler
+# Roadmap v4.3 — WoW Friendship Crawler
 
-**Versione:** 4.2  
 **Ultimo aggiornamento:** 19 dicembre 2026  
+**Versione:** 4.3  
 **Repository:** `konakona185-gif/wow-friendship-crawler-next`  
-**Branch di sviluppo:** `main`
+**Branch di riferimento:** `main`  
+**Stato CI di riferimento:** GitHub Actions Run #33 — SUCCESS
 
 ---
 
-# 1. Identità del progetto
+# 1. Identità e visione del progetto
 
-WoW Friendship Crawler è un Action RPG cooperativo in terza persona, dungeon-focused, ispirato a World of Warcraft Classic e Fellowship.
+Il progetto è un **Action RPG cooperativo in terza persona, dungeon-focused**, ispirato a World of Warcraft Classic e a Fellowship.
 
-Non deve essere una ricostruzione del client o del server originale di World of Warcraft.
+Non si tratta di una ricreazione del client, del server o dell'esperienza originale di World of Warcraft.
 
-L'obiettivo è realizzare un gioco autonomo, con sistemi di combattimento, classi, abilità, dungeon, boss, equipaggiamento e progressione ispirati all'esperienza di WoW Classic, ma con un'architettura moderna e predisposta per contenuti originali.
+L'obiettivo è realizzare un gioco autonomo, con identità e sistemi propri, che utilizzi WoW Classic come riferimento per contenuti, meccaniche, dati e design.
 
-### Principi fondamentali
+## 1.1 Principi fondamentali
 
-- Multiplayer cooperativo come priorità progettuale.
-- Possibilità di giocare anche in single-player.
-- Gameplay in terza persona.
-- Dungeon come principale attività di gioco.
-- Personaggi inizialmente al livello 60.
-- Nessuna campagna di progressione dal livello 1 al 60.
-- Nessun sistema di quest open-world come obiettivo principale.
-- Raid e relativi contenuti possono essere realizzati come dungeon.
-- Architettura predisposta per aggiungere contenuti originali e provenienti da espansioni successive.
+- Multiplayer cooperativo come esperienza principale.
+- Single Player completamente supportato.
+- Stessi contenuti e stesso accesso in entrambe le modalità.
+- Personaggi che iniziano direttamente al livello 60.
+- Progressione incentrata su dungeon, equipaggiamento, talenti e difficoltà.
+- Dungeon e contenuti raid reinterpretati come esperienze dungeon.
+- Nessuna campagna tradizionale dal livello 1 al 60.
+- Nessuna necessità di realizzare un open world con quest e progressione tradizionale.
+- Contenuti progettati per essere estendibili attraverso definizioni data-driven.
+- Possibilità di introdurre in futuro abilità, classi, talenti, effetti, meccaniche e contenuti originali o provenienti da espansioni successive.
+
+## 1.2 Modello Single Player e Multiplayer — REQUISITO FONDAMENTALE
+
+Il gioco deve utilizzare **un unico modello di contenuti condiviso tra Single Player e Multiplayer**.
+
+Non devono esistere due versioni separate del gioco e non devono essere creati contenuti esclusivi per una delle due modalità.
+
+Ogni dungeon, boss, nemico, abilità, oggetto e livello di difficoltà deve essere accessibile sia giocando da soli sia giocando in gruppo.
+
+La differenza deve essere rappresentata dal livello di difficoltà effettivo dell'esperienza e dalle possibilità offerte dalla cooperazione.
+
+### Single Player
+
+Il giocatore deve poter affrontare autonomamente tutti i contenuti del gioco.
+
+Questo comprende anche le difficoltà Mythic e Ascended.
+
+Tuttavia:
+
+- I contenuti devono risultare sensibilmente più impegnativi in solitaria.
+- Le meccaniche dei boss devono richiedere maggiore attenzione, preparazione e precisione.
+- Il giocatore deve gestire autonomamente sopravvivenza, danni, risorse, posizionamento e meccaniche.
+- L'assenza degli altri ruoli deve rappresentare uno svantaggio significativo.
+- Le difficoltà superiori devono poter diventare estremamente impegnative, fino a essere quasi impossibili da completare da soli senza preparazione, equipaggiamento e abilità adeguati.
+
+Non bisogna rendere artificialmente impossibile il Single Player attraverso restrizioni arbitrarie o contenuti bloccati.
+
+### Multiplayer
+
+Gli stessi contenuti devono essere affrontabili sfruttando la cooperazione tra giocatori.
+
+La presenza di più giocatori deve offrire vantaggi concreti attraverso:
+
+- Divisione dei compiti.
+- Ruoli Tank, Healer e DPS.
+- Gestione condivisa delle minacce.
+- Sinergie tra classi e abilità.
+- Supporto reciproco.
+- Coordinamento durante gli incontri.
+- Possibilità di recuperare situazioni che sarebbero fatali in solitaria.
+
+Il gruppo non deve semplicemente ricevere più HP e danni: deve poter affrontare le meccaniche attraverso strumenti e strategie che non sono disponibili a un singolo personaggio.
+
+### Bilanciamento condiviso
+
+Non implementare due set indipendenti di dungeon o boss.
+
+Il bilanciamento deve tenere conto del numero di giocatori, della composizione del gruppo, dei ruoli disponibili, delle meccaniche degli incontri e delle possibilità effettive di un singolo personaggio.
+
+Non limitare lo scaling a moltiplicatori di HP e danno.
+
+Valutare anche:
+
+- Numero e comportamento dei nemici.
+- Pressione esercitata durante gli incontri.
+- Meccaniche che richiedono più giocatori.
+- Possibilità di interrompere, controllare o gestire le abilità nemiche.
+- Tempi e finestre di esecuzione.
+- Gestione di aggro, threat e sopravvivenza.
+- Capacità di recupero dopo errori.
+- Sinergie e complementarità tra classi.
+
+Le meccaniche devono rimanere coerenti con l'identità di ciascun incontro.
+
+Non tutte le meccaniche devono necessariamente essere eliminate o sostituite in Single Player: alcune possono diventare sfide individuali particolarmente impegnative.
+
+**Regola definitiva: il contenuto non cambia, cambia il modo in cui il giocatore deve affrontarlo.**
+
+---
 
 # 2. Stack tecnologico e riferimenti
 
-| Componente | Tecnologia |
-|---|---|
-| Linguaggio | Rust |
-| Engine | Bevy 0.18.1 |
-| Fisica | Avian3D 0.6 |
-| Navigazione | Bevy Landmass |
-| Definizioni contenuti | RON |
-| Serializzazione | Serde |
-| Riferimento gameplay | WoW Classic 1.12.1 |
-| Build di riferimento | 5875 |
-| Riferimento tecnico | Benilla |
+## 2.1 Stack
 
-Repository di riferimento Benilla:
+- Linguaggio: Rust.
+- Engine: Bevy 0.18.1.
+- Fisica: Avian3D 0.6.
+- Navigazione: Bevy Landmass.
+- Serializzazione: Serde.
+- Definizioni dei contenuti: RON.
+- Runtime: sistemi Rust data-driven.
+
+## 2.2 Riferimenti principali
+
+### World of Warcraft Classic
+
+- Versione: 1.12.1.
+- Build: 5875.
+- Client originale disponibile per le successive attività di studio e verifica dei dati.
+
+### Benilla
+
+Repository di riferimento:
 
 https://github.com/samwhosung/benilla
 
-Revisione:
+Revisione di riferimento:
 
 `135ce8889217bf268d1dadbbabcba56df80f3108`
 
-**Scala del mondo:** 1 unità di gioco equivale a 1 yard di World of Warcraft.
+Benilla deve essere utilizzato come riferimento tecnico per comprendere e confrontare il comportamento delle meccaniche Classic, non come sostituto dell'architettura del nostro gioco.
 
-Il client WoW Classic 1.12.1 disponibile al proprietario del progetto potrà essere utilizzato per analisi e studio dei dati originali.
+## 2.3 Unità di misura
 
-### 2.1 Versione di riferimento obbligatoria
+**1 game unit = 1 WoW yard.**
 
-La versione originale di riferimento è World of Warcraft Classic 1.12.1, build 5875.
+Mantenere questa convenzione in tutti i sistemi che utilizzano distanze, range, raggi e posizionamento.
 
-Non confondere questa versione con:
-
-- WoW Classic moderno.
-- Classic Era aggiornato.
-- Season of Discovery.
-- Burning Crusade.
-- Wrath of the Lich King.
-- Versioni Retail.
-- Database e progetti emulator destinati a build differenti.
-
-Eventuali informazioni provenienti da versioni successive possono essere utilizzate soltanto quando il contenuto è destinato a un pack successivo, a un override o a una meccanica originale.
-
-La versione di provenienza deve essere identificabile.
+---
 
 # 3. Razze, classi e ruoli
 
-### Razze
+## 3.1 Razze
+
+Le razze previste sono:
 
 - Human
 - Dwarf
@@ -84,7 +153,16 @@ La versione di provenienza deve essere identificabile.
 - Tauren
 - Troll
 
-### Classi
+Sono ammesse combinazioni personalizzate non presenti nel WoW Classic originale, tra cui:
+
+- Dwarf Shaman.
+- Tauren Paladin.
+
+Non applicare restrizioni razziali originali se incompatibili con le decisioni progettuali del gioco.
+
+## 3.2 Classi
+
+Le classi previste sono:
 
 - Warrior
 - Paladin
@@ -96,23 +174,27 @@ La versione di provenienza deve essere identificabile.
 - Warlock
 - Druid
 
-Le combinazioni razza/classe personalizzate sono consentite. Esempi: Dwarf Shaman e Tauren Paladin.
+La classe deve rimanere un'identità distinta dal ruolo.
 
-Non bisogna limitare il sistema alle combinazioni originali di WoW Classic.
+## 3.3 Ruoli
 
-### Ruoli
+I ruoli fondamentali sono:
 
 - Tank
 - Healer
 - DPS
 
-Il ruolo non sostituisce la classe: è una caratteristica della configurazione del personaggio.
+Il ruolo non deve sostituire o ridefinire la classe.
 
-Il Druid deve poter ricoprire tutti e tre i ruoli attraverso le proprie configurazioni.
+Il Druid deve poter ricoprire tutti e tre i ruoli attraverso le proprie configurazioni, abilità, talenti ed equipaggiamento.
+
+Le altre classi devono mantenere le proprie caratteristiche e possibilità di specializzazione.
+
+---
 
 # 4. Difficoltà
 
-Il gioco deve prevedere:
+Il gioco deve prevedere i seguenti livelli:
 
 1. Normal
 2. Heroic
@@ -120,140 +202,218 @@ Il gioco deve prevedere:
 4. Mythic+
 5. Ascended
 
-Il sistema deve essere predisposto per modificare dinamicamente difficoltà, statistiche, abilità, comportamenti dei nemici e ricompense.
+Le difficoltà devono rappresentare una progressione significativa della sfida.
 
-# 5. Architettura e contenuti
+Non devono essere soltanto moltiplicatori arbitrari di salute e danno.
 
-L'architettura deve essere data-driven.
+Le difficoltà superiori possono introdurre:
 
-Le definizioni di classi, razze, abilità, talenti, effetti, statistiche, risorse, nemici, dungeon, oggetti e altri contenuti devono poter essere estese senza dover riscrivere il runtime.
+- Maggiore pressione dei nemici.
+- Meccaniche aggiuntive o più complesse.
+- Modifiche al comportamento degli avversari.
+- Maggiore richiesta di coordinamento.
+- Nuove combinazioni di abilità nemiche.
+- Requisiti superiori di preparazione ed esecuzione.
+- Ricompense adeguate alla difficoltà.
 
-RON e Serde sono il sistema di riferimento per le definizioni dei contenuti.
+La modalità Ascended deve rappresentare una sfida particolarmente elevata.
 
-Non limitare preventivamente il progetto ai soli contenuti Classic: la struttura deve permettere di aggiungere successivamente contenuti di espansioni successive e contenuti originali.
+Il bilanciamento deve rispettare il modello Single Player/Multiplayer descritto nella sezione 1.2.
 
-### 5.1 Separazione tra dati e runtime
+---
 
-- I dati descrivono i contenuti.
-- Il runtime implementa i comportamenti generali.
-- Le abilità devono poter essere definite attraverso i dati quando supportate dall'architettura.
-- I talenti devono essere estendibili senza riscrivere il sistema.
-- I nemici devono poter utilizzare archetipi e configurazioni dati.
-- I dungeon devono poter descrivere encounter, spawn, boss e ricompense.
-- Gli oggetti devono poter definire statistiche, slot, requisiti ed effetti.
-- Le difficoltà devono poter modificare i parametri senza duplicare manualmente ogni contenuto.
+# 5. Architettura e filosofia dei contenuti
 
-Non creare sistemi paralleli quando il repository possiede già un'implementazione riutilizzabile.
+## 5.1 Data-driven design
 
-# 6. Stato del repository
+Il sistema deve consentire di aggiungere o modificare contenuti senza dover riscrivere il runtime per ogni nuova abilità, creatura o dungeon.
 
-Snapshot di riferimento del 19 dicembre 2026:
+Le definizioni devono essere mantenute, ove appropriato, in file RON e caricate attraverso Serde.
+
+Il runtime Rust deve interpretare tali definizioni e applicarle ai sistemi di gioco.
+
+Gli elementi da rendere estendibili comprendono:
+
+- Classi.
+- Razze.
+- Abilità.
+- Rank delle abilità.
+- Talenti.
+- Specializzazioni.
+- Effetti.
+- Aure.
+- Statistiche.
+- Risorse.
+- Formule.
+- Scuole di danno.
+- Nemici.
+- Creature.
+- Boss.
+- Fasi dei boss.
+- Dungeon.
+- Oggetti.
+- Equipaggiamento.
+- Set.
+- Loot.
+- Difficoltà.
+- Modificatori.
+- Meccaniche originali.
+
+Non introdurre definizioni duplicate quando un sistema generico può rappresentare correttamente più casi.
+
+## 5.2 Separazione tra dati e runtime
+
+Le definizioni dei contenuti devono essere separate dalla logica che le esegue.
+
+Evitare di codificare direttamente nel runtime valori che dovrebbero essere definiti nei pack, salvo quando si tratta di regole fondamentali del motore.
+
+Il sistema deve supportare più pack di contenuti.
+
+## 5.3 Compatibilità futura
+
+L'architettura deve consentire l'aggiunta futura di contenuti provenienti da espansioni successive o creati appositamente per il gioco.
+
+Non assumere che tutte le regole del gioco debbano essere limitate al WoW Classic originale.
+
+La compatibilità futura non deve però compromettere la correttezza del pack Classic.
+
+---
+
+# 6. Stato del repository e baseline
+
+## 6.1 Repository
+
+Repository di riferimento:
+
+https://github.com/konakona185-gif/wow-friendship-crawler-next
+
+Branch di lavoro:
+
+`main`
+
+Google AI Studio deve lavorare sul repository esistente, preservandone l'architettura e le funzionalità già implementate.
+
+Non ricreare il progetto da zero.
+
+## 6.2 Baseline verificata
+
+Ultimo audit documentato:
 
 - 190 file complessivi.
 - 179 file Rust.
-- 2 pack RON.
-- 78 file Rust dedicati ai test.
-- CI Run #33 completata con successo.
+- 2 file RON.
+- 78 file Rust nella struttura dei test.
+- Nessuna directory `target/` o binario compilato da mantenere nel repository.
 
-### 6.1 Baseline CI
+La struttura sorgente comprende:
 
-<badge color="success">Run #33 — Success</badge>
+- `src/camera`
+- `src/character`
+- `src/combat`
+- `src/content`
+- `src/fellowship`
+- `src/interaction`
+- `src/movement`
+- `src/navigation`
+- `src/player`
 
-**Ultima esecuzione verificata:** GitHub Actions Run #33.
+Questi numeri costituiscono la baseline dell'audit precedente, non un vincolo sul numero finale di file.
+
+## 6.3 CI di riferimento
+
+Ultima CI verificata:
+
+**Run #33 — SUCCESS**
 
 Commit:
 
 `8281a730cc09455f3318f785c066fc78bf6b79ca`
 
-Risultato: `success`.
-
-Link:
+URL:
 
 https://github.com/konakona185-gif/wow-friendship-crawler-next/actions/runs/50494959143
 
-Questa è la baseline tecnica di riferimento prima dell'avvio della nuova fase di sviluppo.
+Questa è la baseline di riferimento.
 
-La numerazione #33 identifica l'ultima esecuzione verificata al momento della stesura di questa roadmap. Non presumere l'esistenza di una Run #34.
+Non presumere che esista una Run #34.
 
-Non avviare CI durante l'implementazione delle fasi, secondo le regole della sezione 11.
+Non dichiarare una nuova CI come superata senza averne verificato il risultato.
 
-### 6.2 Sistemi già presenti
+## 6.4 Regola sulla CI durante lo sviluppo
 
-Il repository contiene già una base tecnica articolata:
+Durante le fasi di implementazione Google AI Studio deve concentrarsi sullo sviluppo effettivo del gioco.
 
-- Movimento in terza persona.
-- Telecamera e collisioni.
-- Navigazione e integrazione con il mondo.
-- Definizione dei personaggi.
-- Statistiche, salute e risorse.
-- Sistema di danno e mitigazione.
-- Abilità, cooldown, costi, cast e channel.
-- Targeting e interruzioni.
-- Effetti, aure e threat.
-- Intelligenza artificiale dei nemici.
-- Aggro, targeting e comportamenti dei nemici.
-- Infrastruttura per boss encounter.
-- Sistema dungeon e lifecycle delle sessioni.
-- Talenti e prerequisiti.
-- Equipaggiamento, inventario e loot.
-- Summon.
-- Strutture per fellowship, membri e stato delle sessioni.
+**Non deve interrompere il lavoro per eseguire continuamente CI, build o test.**
 
-La presenza di questi sistemi non significa necessariamente che siano già collegati in un'esperienza end-to-end giocabile.
+Non deve chiedere all'utente di avviare una CI dopo ogni modifica.
 
-### 6.3 Stato iniziale del gameplay
+Non deve trasformare l'implementazione in una lunga sequenza di verifiche intermedie.
 
-Il setup di riferimento in `src/main.rs` crea un personaggio Human Warrior di livello 60, alcuni nemici di prova, una telecamera e primitive di test.
+Gli eventuali errori di compilazione, test o CI devono essere documentati e affrontati nella fase di verifica tecnica complessiva, successiva all'implementazione.
 
-Il primo obiettivo è trasformare questa base tecnica in un'esperienza realmente giocabile.
+Questo non autorizza a ignorare consapevolmente problemi architetturali o a introdurre codice deliberatamente errato.
+
+---
 
 # 7. Stato dei contenuti RON
 
-### 7.1 Classic 1.12.1
+I pack attualmente presenti sono il riferimento per lo stato dei contenuti.
 
-Il pack Classic contiene attualmente:
+## 7.1 Pack Classic
 
-- 10 scuole di danno.
-- 10 attributi.
-- 3 risorse.
-- 5 creature.
-- 160 effetti.
-- 7 aure.
-- 31 abilità.
-- 27 alberi dei talenti, con 7 nodi ciascuno.
-- 4 archetipi nemici.
-- 1 dungeon: Deadmines.
-- 3 oggetti.
-- 1 loot table.
+Baseline documentata:
 
-Questi numeri rappresentano lo stato attuale del pack e non costituiscono un limite.
+| Categoria | Quantità |
+|---|---:|
+| Scuole di danno | 10 |
+| Attributi | 10 |
+| Risorse | 3 |
+| Creature | 5 |
+| Effetti | 160 |
+| Aure | 7 |
+| Abilità | 31 |
+| Alberi talenti | 27 |
+| Nodi talento | 189 |
+| Archetipi nemici | 4 |
+| Dungeon | 1 |
+| Oggetti | 3 |
+| Loot table | 1 |
 
-### 7.2 Ascended
+Il dungeon presente nella baseline è Deadmines.
 
-Il pack Ascended contiene una base di contenuti aggiuntivi, tra cui:
+I conteggi sono una fotografia del pack, non un obiettivo massimo.
+
+## 7.2 Pack Ascended
+
+Il pack Ascended contiene attualmente contenuti originali e override, tra cui:
 
 - Chronoshadow.
 - Chronomancer.
 - Temporal Weaver.
 - Paradox Bolt.
-- Override di abilità Classic.
+- Override di Heroic Strike.
 
-Il caricamento automatico del pack Ascended non è ancora garantito: il sistema di caricamento predefinito attualmente utilizza il pack Classic.
+Il loader predefinito carica attualmente il pack Classic.
 
-L'implementazione dovrà completare il supporto ai pack multipli e alla loro gestione.
+Non modificare questa scelta senza una necessità architetturale concreta.
+
+## 7.3 Regole sui pack
+
+- Preservare la separazione tra Classic e Ascended.
+- Non introdurre contenuti originali nel pack Classic senza una decisione esplicita.
+- Non aggiungere combinazioni di scuole di danno al pack Classic senza approvazione.
+- Gli override devono seguire le regole di precedenza e validazione già presenti.
+- Non duplicare definizioni solo per ottenere comportamenti differenti quando è possibile usare override o configurazioni.
+
+---
 
 # 8. Regole di combattimento già stabilite
 
-Le seguenti decisioni sono vincoli di gameplay da preservare.
+Queste regole costituiscono decisioni progettuali esistenti e non devono essere cambiate arbitrariamente.
 
-### 8.1 Salute e risorse
+## 8.1 Scuole di danno fondamentali
 
-- HealthPool è il sistema autorevole per la salute.
-- CombatStats rimane legacy e non deve diventare una seconda fonte di verità.
-
-### 8.2 Scuole di danno
-
-Scuole base:
+Le scuole base sono:
 
 - Physical
 - Holy
@@ -263,737 +423,761 @@ Scuole base:
 - Arcane
 - Fire
 
-Le mitigazioni dei danni compositi utilizzano la componente di mitigazione più alta, non la somma delle componenti.
+Le scuole composite devono essere gestite dal sistema generico già previsto.
 
-Per danni fisici e magici combinati, il sistema confronta armor e resistance.
+## 8.2 Mitigazione dei danni compositi
+
+Per i danni compositi, la mitigazione considera la componente più alta, non la somma delle mitigazioni delle componenti.
+
+Per composizioni Physical + magic, confrontare armor e resistance secondo le regole già definite.
 
 Physical + Nature e Nature + Physical rappresentano Stormstrike.
 
-Il pack Classic prevede le combinazioni:
+## 8.3 Combinazioni previste nel pack Classic
+
+Le combinazioni attualmente previste sono:
 
 - Shadowfrost: Shadow + Frost.
 - Entropy: Fire + Shadow.
 - Frostfire: Frost + Fire.
 
-Non aggiungere nuove combinazioni al pack Classic senza approvazione.
+Non aggiungere ulteriori combinazioni al pack Classic senza approvazione esplicita.
 
-### 8.3 Mitigazione
+## 8.4 Armor
 
-Formula armor:
+Formula:
 
 `armor / (armor + 85 * attacker_level + 400)`
 
-Cap massimo armor: 75%.
+Cap massimo di mitigazione:
 
-Formula resistance:
+`75%`
+
+## 8.5 Resistance
+
+Formula:
 
 `min(0.75, max(resistance, 0) / (max(attacker_level, 20) * 5) * 0.75)`
 
-È prevista anche `holy_resistance`.
+La resistenza Holy prevista è:
 
-### 8.4 Aure ed effetti
+`holy_resistance`
+
+## 8.6 HealthPool
+
+HealthPool è la fonte autorevole per la gestione della salute.
+
+CombatStats è un sistema legacy e non deve diventare accidentalmente la fonte primaria.
+
+## 8.7 Aure e periodic effects
 
 - Pandemic: carryover del 30%.
-- Corruption: una singola applicazione rinnovabile.
+- Corruption: una singola applicazione rinnovata, non applicazioni duplicate.
 - Deadly Poison: massimo 5 stack.
-- Gli effetti reattivi vengono elaborati nel successivo Update.
-- La threat deve mantenere il comportamento signed previsto dal sistema.
-- La faction dei summon deriva dal team del proprietario, non da Alliance/Horde.
 
-Queste regole non devono essere modificate arbitrariamente.
+Preservare questi comportamenti nei refactoring e nelle estensioni.
 
-# 9. Fonti dei dati, ricerca e acquisizione dei contenuti
+## 8.8 Threat
 
-Questa sezione stabilisce da dove Google AI Studio deve reperire le informazioni necessarie per sviluppare il gioco.
+La gestione della threat deve mantenere il comportamento signed già previsto, con minimo pari a zero.
 
-**È obbligatorio consultare le fonti indicate prima di inventare o definire arbitrariamente contenuti che possono essere ricavati da fonti attendibili.**
+Non introdurre conversioni o clamp che alterino arbitrariamente i valori intermedi.
 
-L'obiettivo è recuperare dati originali, verificare i comportamenti e trasformare le informazioni utili nei contenuti del nostro progetto.
+## 8.9 Summon faction
 
-Non è necessario ricostruire un server WoW originale.
+La fazione di un summon deriva dal team del proprietario.
 
-## 9.1 Gerarchia generale delle fonti
+Non dedurre automaticamente Alliance o Horde.
 
-Le fonti devono essere valutate in base alla categoria di informazione.
+## 8.10 Reactive effects
 
-### Fonte 1 — Client originale WoW Classic 1.12.1.5875
+Gli effetti reattivi devono rispettare il ciclo di aggiornamento previsto.
 
-Il client originale disponibile al proprietario del progetto è il riferimento primario per i dati contenuti negli archivi originali.
+Gli effetti generati durante l'elaborazione corrente devono essere applicati nel successivo Update quando richiesto dall'architettura esistente.
 
-Quando accessibile, analizzare:
+---
 
-- Archivi MPQ.
-- Tabelle DBC.
-- Spell e abilità.
-- Talenti e alberi delle classi.
-- Creature e relativi modelli.
-- Oggetti e relative definizioni.
-- Mappe e informazioni geografiche.
-- Texture e materiali.
-- Modelli M2.
-- Oggetti ambientali WMO.
-- Terreno ADT.
-- Animazioni e relativi dati.
+# 9. Fonti ufficiali e comunitarie per i dati di gioco
+
+Questa sezione è fondamentale.
+
+Google AI Studio deve ricercare autonomamente le informazioni necessarie per implementare correttamente abilità, talenti, nemici, dungeon, boss, oggetti, loot e meccaniche.
+
+Non deve inventare valori quando le informazioni possono essere ricavate da fonti verificabili.
+
+## 9.1 Client originale WoW Classic 1.12.1.5875
+
+Il client originale disponibile per il progetto costituisce una fonte primaria per lo studio dei dati del gioco.
+
+Quando necessario, analizzare:
+
+- MPQ archive.
+- DBC.
+- Spell data.
+- Spell ranks.
+- Talent data.
+- Creature data.
+- Creature models.
+- NPC data.
+- Object data.
+- Map data.
+- Area e zone data.
+- Texture.
+- M2 models.
+- WMO.
+- ADT.
+- Animazioni.
 - Icone.
-- Informazioni visive.
-- Suoni e altri riferimenti agli asset.
+- Audio.
 
-Non assumere che ogni informazione di gameplay sia contenuta nei DBC.
+Utilizzare i dati del client per ricostruire correttamente nomi, identificativi, valori, relazioni e riferimenti.
 
-Alcuni comportamenti dipendono dal server e devono essere verificati separatamente.
+Non presumere che il client contenga tutte le informazioni necessarie sul comportamento server-side.
 
-Build obbligatoria di riferimento: `1.12.1.5875`.
-
-Non utilizzare automaticamente dati di client successivi.
-
-### Fonte 2 — CMaNGOS Classic
+## 9.2 CMaNGOS Classic
 
 Repository:
 
 https://github.com/cmangos/mangos-classic
 
-Utilizzo:
+Fonte di riferimento per:
 
-- Studio delle meccaniche server-side.
-- Gestione delle spell.
-- Gestione delle creature.
-- Comportamenti AI.
-- Aggro e threat.
-- Cooldown e risorse.
-- Effetti e aure.
-- Gestione degli encounter.
-- Comportamenti delle classi.
-- Regole di combattimento.
-- Logiche di gioco non direttamente ricavabili dal client.
+- Logica delle spell.
+- Comportamento delle abilità.
+- Formule.
+- Cooldown.
+- Costi delle risorse.
+- Aura.
+- Effetti.
+- Threat.
+- Comportamento delle creature.
+- Script.
+- Boss.
+- Dungeon.
+- Regole server-side.
 
-CMaNGOS è un riferimento tecnico e comportamentale.
-
-Non copiare la sua architettura nel nostro progetto: comprendere le regole e implementarle nel runtime Rust/Bevy.
-
-### Fonte 3 — CMaNGOS Classic-DB
+## 9.3 CMaNGOS Classic-DB
 
 Repository:
 
 https://github.com/cmangos/classic-db
 
-Utilizzo principale:
+Fonte di riferimento per:
 
 - Creature.
 - NPC.
 - Spawn.
 - Oggetti.
-- Statistiche.
-- Spell e relativi riferimenti.
+- Loot.
+- Vendor.
 - Dungeon.
 - GameObject.
-- Loot table.
-- Drop rate.
-- Informazioni sui boss.
-- Collegamenti tra contenuti.
-- Dati ambientali e di popolamento del mondo.
+- Relazioni tra contenuti.
+- Dati di progressione.
+- Informazioni ambientali.
 
-Verificare la compatibilità della versione del database con il client 1.12.1.5875.
-
-Non assumere che tutti i record siano completi o perfettamente corretti.
-
-### Fonte 4 — VMaNGOS
+## 9.4 VMaNGOS
 
 Repository:
 
 https://github.com/vmangos/core
 
-Utilizzo:
+Utilizzare come ulteriore riferimento tecnico per confrontare:
 
-- Verifica del comportamento delle classi.
-- Verifica delle spell.
-- Meccaniche di combattimento.
-- Script dei boss.
-- AI delle creature.
-- Comportamenti dei dungeon.
-- Effetti periodici.
-- Aura e buff.
-- Gestione delle risorse.
-- Regole di threat.
-- Progressione e differenze delle meccaniche Vanilla.
+- Implementazioni delle spell.
+- Formule.
+- Script.
+- AI.
+- Comportamenti delle creature.
+- Meccaniche dei boss.
+- Sistemi di combattimento.
 
-VMaNGOS deve essere utilizzato come fonte indipendente di confronto con CMaNGOS.
+Non considerare automaticamente tutte le implementazioni di emulatori come identiche al comportamento originale.
 
-Quando i due progetti presentano comportamenti differenti, verificare se la differenza dipende dalla versione, da una correzione, da una scelta di implementazione o da una meccanica non documentata.
-
-Non scegliere automaticamente una delle due implementazioni senza analisi.
-
-### Fonte 5 — Benilla
+## 9.5 Benilla
 
 Repository:
 
 https://github.com/samwhosung/benilla
 
-Revisione:
+Revisione di riferimento:
 
 `135ce8889217bf268d1dadbbabcba56df80f3108`
 
-Utilizzo:
+Utilizzare Benilla per confrontare il comportamento delle meccaniche Classic e individuare eventuali differenze nelle implementazioni.
 
-- Studio dell'integrazione con il mondo.
-- Organizzazione dei dati geografici.
-- Riferimenti tecnici per mappe e ambientazioni.
-- Studio delle informazioni necessarie per costruire ambienti compatibili con il nostro motore.
+## 9.6 Strumenti per l'analisi dei dati
 
-Benilla è un riferimento tecnico per il mondo e l'integrazione ambientale.
+Valutare l'utilizzo di:
 
-Non è la fonte primaria per le meccaniche di classe, le abilità o il comportamento dei boss.
+- `warcraft-rs`
+- `libwarcraft`
+- WDBXEditor
 
-### Fonte 6 — Strumenti e librerie di analisi
+Questi strumenti possono essere utilizzati per leggere, analizzare, convertire e confrontare i dati dei file di gioco.
 
-Consultare, quando necessario:
+Non introdurre dipendenze inutili nel runtime del progetto solo perché uno strumento è utile durante la fase di ricerca.
 
-- https://github.com/wowemulation-dev/warcraft-rs
-- https://github.com/WowDevTools/libwarcraft
-- https://github.com/WowDevTools/WDBXEditor
+## 9.7 Documentazione tecnica
 
-Questi strumenti possono essere utilizzati per leggere, analizzare o convertire formati del client.
+Utilizzare anche la documentazione della comunità WoWDev e le specifiche pubbliche dei formati.
 
-Verificare concretamente il supporto alla build 1.12.1.5875 prima di considerarli affidabili.
+Riferimento:
 
-Non assumere che il supporto dichiarato a un formato garantisca la corretta estrazione di ogni variante.
+https://wowdev.wiki/
 
-### Fonte 7 — Documentazione tecnica e community
+La documentazione tecnica è particolarmente utile per:
 
-Quando necessario, utilizzare:
+- Formati DBC.
+- Struttura MPQ.
+- Modelli M2.
+- World Map Objects.
+- ADT.
+- Texture.
+- Animazioni.
+- Formati e identificativi interni.
 
-- Documentazione tecnica dei formati DBC, MPQ, M2, BLP, WMO, ADT e WDT.
-- Documentazione tecnica della community WoWDev.
-- Database storici specifici per WoW Vanilla 1.12.1.
-- Documentazione e analisi delle meccaniche originali.
-- Discussioni tecniche che contengano informazioni verificabili.
+---
 
-Le discussioni della community non devono essere considerate automaticamente fonti definitive.
+# 10. Ricerca dei dati per categoria
 
-Verificare le informazioni importanti attraverso dati, codice o fonti indipendenti.
+Google AI Studio deve utilizzare fonti appropriate per ciascuna categoria.
 
-## 9.2 Fonti specifiche per categoria
+Non usare una singola fonte come riferimento universale.
 
-Utilizzare questa mappatura per sapere dove cercare.
+## 10.1 Abilità e spell
 
-| Categoria | Fonti prioritarie |
-|---|---|
-| Classi | Client DBC, CMaNGOS, VMaNGOS |
-| Razze | Client DBC, dati originali e documentazione Classic |
-| Abilità | Client DBC, CMaNGOS, VMaNGOS |
-| Spell rank | Client DBC, database Classic |
-| Costi e risorse | Client DBC, CMaNGOS, VMaNGOS |
-| Cooldown | Dati originali e implementazioni server-side |
-| Cast e channel | Client DBC, CMaNGOS, VMaNGOS |
-| Effetti | Client DBC, CMaNGOS, VMaNGOS |
-| Aure e buff | Client DBC, CMaNGOS, VMaNGOS |
-| Debuff e DoT | Client DBC, CMaNGOS, VMaNGOS |
-| Talenti | Client DBC, Classic-DB, CMaNGOS |
-| Prerequisiti talenti | DBC e database Classic |
-| Statistiche | Client DBC, database Classic e formule server-side |
-| Creature | Classic-DB, client DBC e CMaNGOS |
-| NPC | Classic-DB e client originale |
-| Nemici | Classic-DB, CMaNGOS e VMaNGOS |
-| AI | CMaNGOS e VMaNGOS |
-| Aggro e threat | CMaNGOS e VMaNGOS |
-| Boss | Classic-DB, script CMaNGOS, VMaNGOS |
-| Boss phases | Script degli encounter e documentazione Classic |
-| Dungeon | Database Classic, mappe del client e script server-side |
-| Raid | Database Classic, mappe e script degli encounter |
-| Oggetti | Client DBC e Classic-DB |
-| Equipaggiamento | Client DBC e Classic-DB |
-| Set e bonus | Database Classic e dati originali |
-| Loot table | Classic-DB e dati server-side |
-| Drop rate | Classic-DB e fonti di riferimento verificabili |
-| GameObject | Classic-DB e client originale |
-| Mappe | Client MPQ, DBC, ADT, WDT e Benilla |
-| Texture e materiali | Asset originali come riferimento |
-| Modelli | Asset originali come riferimento |
-| Animazioni | Asset originali come riferimento |
-| Audio | Asset originali come riferimento |
+Per ogni abilità recuperare, quando disponibili:
 
-## 9.3 Abilità e spell
-
-Per ogni abilità recuperare, quando disponibile:
-
-- Nome originale.
-- Identificativo originale.
-- Classe associata.
+- Identificativo.
+- Nome.
+- Classe.
+- Livello richiesto.
 - Rank.
-- Livello di apprendimento.
-- Costo e tipo di risorsa.
+- Costo delle risorse.
 - Cooldown.
-- Tempo di cast.
-- Channel.
-- Gittata.
-- Bersaglio.
+- Cast time.
+- Channel time.
+- Range.
+- Tipo di target.
 - Scuola di danno.
 - Effetti.
 - Durata.
-- Tick periodici.
+- Tick interval.
 - Coefficienti.
 - Requisiti.
-- Condizioni di utilizzo.
-- Interazioni con altre abilità.
-- Eventuali differenze tra rank.
-
-Non appiattire tutti i rank in una sola abilità senza verificare il loro comportamento.
-
-Il progetto parte dal livello 60 e deve privilegiare il rank massimo utile, ma i rank inferiori devono poter essere mantenuti quando hanno una funzione specifica.
-
-Non inventare coefficienti, tempi, costi o valori mancanti.
-
-## 9.4 Talenti e specializzazioni
-
-Per ogni albero e talento recuperare:
-
-- Classe.
-- Albero di appartenenza.
-- Nome.
-- Identificativo.
-- Posizione nell'albero.
-- Numero massimo di punti.
-- Punti richiesti nei livelli precedenti.
 - Prerequisiti.
-- Effetto per ogni punto.
+- Interazioni con altre abilità.
+- Eventuali modifiche introdotte dai talenti.
+
+I rank devono essere rappresentati correttamente.
+
+Non eliminare rank inferiori se hanno una funzione specifica, ad esempio un costo ridotto o un utilizzo tattico differente.
+
+La regola generale è utilizzare il rank massimo disponibile, salvo motivazioni concrete per mantenere rank inferiori.
+
+## 10.2 Talenti
+
+Per ogni talento recuperare:
+
+- Albero.
+- Classe.
+- Tier.
+- Posizione.
+- Rank massimo.
+- Prerequisiti.
+- Costo in punti.
+- Effetto per rank.
 - Modifiche alle abilità.
 - Modifiche alle statistiche.
-- Sinergie.
-- Eventuali interazioni con altri talenti.
+- Modifiche alle risorse.
+- Interazioni con altri talenti.
 
-Verificare le informazioni con il client e le fonti server-side.
+Non inventare alberi o prerequisiti.
 
-Non ricostruire gli alberi basandosi soltanto su immagini o guide non verificate.
+I dati devono consentire la futura creazione di build e configurazioni differenti.
 
-Le configurazioni personalizzate del nostro gioco devono rimanere possibili.
+## 10.3 Creature e nemici
 
-## 9.5 Creature e nemici
-
-Per ogni creatura o nemico recuperare, quando disponibile:
+Per ogni creatura recuperare:
 
 - Identificativo.
 - Nome.
 - Livello.
-- Livello minimo e massimo.
 - Tipo.
-- Fazione.
+- Fazione o appartenenza.
 - Statistiche.
-- Salute.
 - Armatura.
 - Resistenze.
 - Abilità.
-- Danni.
-- Portata degli attacchi.
-- Velocità.
-- Comportamento AI.
+- Attacchi.
+- Loot.
+- Comportamento.
 - Aggro.
 - Threat.
-- Pattugliamento.
+- Movimento.
+- Dimensioni.
+- Modello.
+- Animazioni.
+- Relazioni con altri NPC o creature.
+
+Quando il gioco richiede un archetipo nemico, utilizzare i dati originali come riferimento e adattare il comportamento alle esigenze dell'Action RPG.
+
+## 10.4 AI dei nemici
+
+Studiare:
+
+- Aggro.
+- Distanza di rilevamento.
 - Leash.
-- Reazioni.
-- Immunità.
-- Resistenze.
-- Loot.
-- Spawn.
-- Collegamenti con dungeon ed encounter.
+- Movimento.
+- Inseguimento.
+- Attacchi.
+- Abilità.
+- Priorità dei target.
+- Threat.
+- Reazioni ai giocatori.
+- Comportamento in gruppo.
+- Reset.
+- Evade.
+- Interazioni con il boss.
 
-Distinguere le creature originali dalle varianti e dai boss.
+L'AI deve essere progettata in modo coerente con il Single Player e il Multiplayer.
 
-Non creare un nemico generico quando esistono dati attendibili sulla creatura originale.
+## 10.5 Boss
 
-## 9.6 Boss e encounter
+Per ogni boss recuperare, quando disponibili:
 
-Per ogni boss recuperare, quando possibile:
-
-- Identificativo e nome.
-- Dungeon o raid di appartenenza.
+- Identità.
+- Livello.
 - Statistiche.
 - Abilità.
 - Cooldown.
+- Target.
 - Fasi.
-- Trigger delle fasi.
-- Condizioni di transizione.
-- Bersagli prioritari.
-- Meccaniche speciali.
+- Trigger.
+- Transizioni.
 - Evocazioni.
 - Adds.
-- Eventi periodici.
-- Posizionamento.
+- Meccaniche ambientali.
+- Bersagli prioritari.
 - Condizioni di vittoria.
-- Condizioni di reset.
-- Ricompense.
-- Loot table.
+- Loot.
+- Collegamento al dungeon.
 
-Studiare gli script degli encounter nelle fonti server-side.
+Non ridurre un boss a un semplice nemico con statistiche maggiorate.
 
-Non limitarsi a copiare le statistiche del boss: è necessario comprenderne le meccaniche.
+Le meccaniche devono essere riprodotte o reinterpretate in modo coerente con il combattimento in terza persona.
 
-Le meccaniche originali devono essere adattate al combattimento in terza persona e al sistema cooperativo del nostro gioco, senza perdere la loro identità.
+Il bilanciamento deve considerare sia un singolo giocatore sia un gruppo.
 
-## 9.7 Dungeon e raid
+## 10.6 Dungeon e raid
 
 Per ogni dungeon recuperare:
 
-- Nome e identificativo.
+- Identificativo.
+- Nome.
+- Descrizione.
 - Mappa.
-- Dimensioni e coordinate.
-- Ingressi e uscite.
+- Zone.
+- Ingresso.
+- Uscita.
 - Percorsi.
-- Aree.
-- Creature.
-- Spawn.
-- Pattugliamenti.
+- Incontri.
 - Boss.
-- Encounter.
-- Trigger.
+- Creature.
+- Gruppi di nemici.
+- Spawn.
 - GameObject.
-- Porte e interazioni.
-- Condizioni di completamento.
-- Condizioni di reset.
-- Ricompense.
+- Eventi.
+- Progressione interna.
+- Collegamenti tra aree.
 - Loot.
+- Requisiti.
+- Difficoltà disponibili.
 
-Per i raid, utilizzare le stesse regole.
+I contenuti raid devono poter essere reinterpretati come dungeon, mantenendo le caratteristiche fondamentali degli incontri.
 
-I contenuti raid possono essere adattati al formato dungeon del nostro gioco.
+Non è richiesto ricreare un open world completo.
 
-Non limitarsi a creare ambientazioni vuote: i dungeon devono contenere incontri, nemici, progressione e ricompense.
+## 10.7 Oggetti ed equipaggiamento
 
-## 9.8 Oggetti, equipaggiamento e loot
-
-Per ogni oggetto recuperare, quando disponibile:
+Per ogni oggetto recuperare:
 
 - Identificativo.
 - Nome.
-- Rarità.
-- Tipologia.
-- Slot.
+- Tipo.
+- Qualità.
 - Livello richiesto.
-- Classe e requisiti.
+- Livello oggetto.
+- Slot.
 - Statistiche.
-- Bonus.
 - Effetti.
-- Set.
+- Bonus.
+- Requisiti.
+- Classe o restrizioni.
 - Fonte di ottenimento.
-- Prezzo, se pertinente.
+- Vendor.
+- Loot.
+- Drop rate, quando verificabile.
+
+Gli oggetti devono poter essere collegati correttamente al sistema di equipaggiamento e alle statistiche del personaggio.
+
+## 10.8 Set e bonus
+
+Recuperare:
+
+- Identità del set.
+- Oggetti appartenenti.
+- Numero di pezzi richiesto.
+- Bonus per soglia.
+- Effetti.
+- Abilità modificate.
+- Statistiche aggiuntive.
+
+I bonus devono essere definiti in modo estendibile.
+
+## 10.9 Loot
+
+Recuperare:
+
 - Loot table.
-- Drop rate.
+- Oggetti associati.
+- Probabilità.
+- Numero minimo e massimo.
+- Condizioni.
+- Drop garantiti.
+- Drop condizionali.
+- Collegamenti a creature e boss.
 
-Verificare le relazioni tra boss, creature, dungeon e oggetti.
+Non inventare percentuali di drop quando non sono verificabili.
 
-Non inventare drop rate o probabilità quando non esistono informazioni attendibili.
+Se i dati sono incompleti, mantenere esplicita l'incertezza.
 
-## 9.9 Mappe e asset
+## 10.10 Mappe e asset
 
-Per le mappe e gli ambienti, studiare:
+Utilizzare i dati originali per ricostruire, quando possibile:
 
-- Struttura geografica.
+- Mappe.
+- Zone.
 - Coordinate.
-- Terreno.
-- Disposizione delle aree.
-- Oggetti ambientali.
+- Percorsi.
+- Ingressi.
+- Uscite.
 - Modelli.
-- Collisioni, quando ricavabili.
-- Riferimenti visivi.
-- Percorsi e collegamenti.
+- Texture.
+- Animazioni.
+- Icone.
+- Audio.
 
-Gli asset originali possono essere studiati come riferimento tecnico e visivo.
+Non è necessario implementare subito tutti gli asset originali.
 
-Non presumere che i file estratti dal client siano liberamente redistribuibili.
+La priorità iniziale è rendere il gioco giocabile e verificare correttamente i sistemi.
 
-## 9.10 Informazioni mancanti
+---
+
+# 11. Metodo di ricerca e affidabilità dei dati
+
+## 11.1 Non inventare informazioni
 
 Quando un dato non è disponibile:
 
-1. Cercare nel client originale.
-2. Consultare CMaNGOS.
-3. Consultare VMaNGOS.
-4. Confrontare database Classic indipendenti.
-5. Consultare documentazione tecnica attendibile.
-6. Registrare ciò che è stato verificato e ciò che rimane incerto.
+1. Cercare in una seconda fonte.
+2. Confrontare le implementazioni.
+3. Verificare eventuali differenze di versione.
+4. Registrare ciò che è verificato.
+5. Segnalare ciò che non è verificabile.
+6. Evitare di presentare un valore ipotetico come dato originale.
 
-Non inventare valori numerici, percentuali, probabilità, tempi, statistiche o comportamenti per riempire i dati mancanti.
+## 11.2 Conflitti tra fonti
 
-Se un comportamento non è verificabile, indicarlo come non verificato.
+Quando due fonti presentano valori differenti:
 
-Se il gioco necessita comunque di un comportamento provvisorio per proseguire, identificarlo chiaramente come scelta progettuale temporanea e non come ricostruzione fedele di Classic.
+- Verificare la versione di riferimento.
+- Preferire i dati coerenti con WoW Classic 1.12.1.5875.
+- Confrontare client e implementazioni server-side.
+- Verificare eventuali correzioni o differenze note.
+- Documentare la decisione adottata.
 
-## 9.11 Differenze tra fonti
+Non copiare automaticamente una versione moderna di una meccanica nel pack Classic.
 
-Le fonti potrebbero non essere perfettamente concordi.
+## 11.3 Provenienza
 
-Distinguere:
+Quando possibile, conservare informazioni sulla provenienza dei dati:
 
-- Differenze tra patch.
-- Differenze tra build.
-- Differenze tra implementazioni server-side.
-- Correzioni introdotte nel tempo.
-- Errori nei database.
-- Comportamenti custom dei progetti di riferimento.
-- Informazioni incomplete o non verificate.
-
-Per la versione Classic, la build 1.12.1.5875 rimane il riferimento.
-
-Una fonte riferita a una versione successiva non può sovrascrivere automaticamente un dato Classic.
-
-Quando non è possibile stabilire quale comportamento sia corretto, mantenere la questione documentata e non introdurre modifiche arbitrarie alle meccaniche già stabilite.
-
-## 9.12 Tracciabilità delle informazioni
-
-Ogni gruppo significativo di contenuti acquisiti deve mantenere informazioni sufficienti a ricostruirne la provenienza.
-
-Quando possibile, registrare:
-
-- Nome del contenuto.
+- Fonte.
+- Versione.
 - Identificativo originale.
-- Categoria.
-- Versione e build di riferimento.
-- Fonte utilizzata.
-- Repository e revisione consultata, se applicabile.
-- Tabella o file di origine.
-- Identificativo del record originale.
-- Eventuali fonti di confronto.
-- Differenze riscontrate.
-- Livello di verifica.
-- Eventuali adattamenti necessari per il nostro gioco.
+- Eventuale trasformazione.
+- Note sulle differenze.
+- Grado di affidabilità.
 
-Non è obbligatorio inserire tutti questi metadati direttamente nel file RON se il modello dati attuale non li supporta.
+Queste informazioni sono importanti per poter correggere o ampliare il database in futuro.
 
-È possibile utilizzare documentazione o manifest separati per la provenienza.
+## 11.4 Conversione in RON
 
-Non modificare inutilmente lo schema dei contenuti soltanto per introdurre metadati.
+I dati recuperati devono essere convertiti in definizioni compatibili con l'architettura del progetto.
 
-## 9.13 Conversione nel formato del progetto
+Non limitarsi a copiare tabelle grezze.
 
-Le informazioni recuperate non devono essere copiate indiscriminatamente nel codice Rust.
+Occorre:
 
-Il processo deve essere:
+- Mappare gli identificativi.
+- Validare i riferimenti.
+- Controllare i tipi.
+- Normalizzare i dati.
+- Preservare le relazioni.
+- Separare i dati Classic dai contenuti originali.
+- Verificare che il runtime possa caricarli correttamente.
 
-1. Reperimento del dato originale.
-2. Verifica della versione.
-3. Normalizzazione.
-4. Identificazione dei riferimenti.
-5. Conversione nel modello dati del progetto.
-6. Serializzazione RON.
-7. Validazione attraverso il loader esistente.
-8. Collegamento con il runtime.
-9. Verifica del comportamento nel gioco.
+## 11.5 Licenze e proprietà intellettuale
 
-Le definizioni devono rimanere data-driven.
+Blizzard Entertainment mantiene i diritti sui propri contenuti e asset.
 
-Il codice Rust deve implementare le regole e i sistemi generali, mentre i file RON devono contenere le definizioni dei singoli contenuti quando l'architettura lo consente.
+La disponibilità di dati in un client o in un repository comunitario non implica automaticamente il diritto di redistribuirli.
 
-Non creare una seconda fonte di verità per dati già presenti nei pack.
+La licenza GPL di un database o di un emulator non rende liberamente redistribuibili i contenuti proprietari di Blizzard.
 
-## 9.14 Separazione tra Classic e contenuti originali
+Non introdurre automaticamente nel repository asset o dati che non possono essere redistribuiti.
 
-Ogni contenuto deve essere riconoscibile come appartenente a una delle seguenti categorie:
+Separare, ove necessario, gli strumenti di estrazione e i dati locali dai contenuti effettivamente distribuiti.
 
-- Classic 1.12.1.
-- Contenuto proveniente da espansioni successive.
-- Contenuto originale del progetto.
-- Override o modifica intenzionale del progetto.
+---
 
-Non mescolare queste categorie senza una distinzione esplicita.
+# 12. Roadmap di sviluppo
 
-Il pack Classic deve preservare le informazioni originali, salvo le modifiche già autorizzate.
+Le seguenti fasi definiscono l'ordine di sviluppo.
 
-Il pack Ascended e gli eventuali pack futuri possono introdurre abilità, effetti, talenti, nemici, dungeon, statistiche e meccaniche originali.
+Non trasformare il lavoro in un refactoring continuo.
 
-Un contenuto originale non deve essere presentato come appartenente alla versione Classic.
-
-## 9.15 Licenze e proprietà intellettuale
-
-Gli asset del client originale possono essere consultati come riferimento tecnico e visivo.
-
-Tuttavia:
-
-- Non presumere che gli asset Blizzard siano liberamente redistribuibili.
-- Non includere automaticamente file estratti dal client nel repository.
-- Non caricare archivi MPQ originali su GitHub.
-- Non distribuire modelli, texture, audio o altri asset protetti senza averne verificato i diritti.
-- Non considerare la licenza di un database o di un progetto emulator come autorizzazione a ridistribuire i contenuti Blizzard.
-- Verificare le licenze dei repository e degli strumenti utilizzati.
-- Preferire asset originali, autorizzati o creati appositamente quando necessario.
-
-La licenza GPL di un progetto o database non rende automaticamente liberamente redistribuibili tutti i contenuti Blizzard eventualmente presenti.
-
-Il riferimento ai dati originali non autorizza la ricostruzione del client o del server originale.
-
-## 9.16 Ricerca autonoma delle fonti
-
-Google AI Studio è autorizzato a consultare repository pubbliche, documentazione tecnica e fonti indicate nella roadmap per reperire le informazioni necessarie.
-
-Non deve chiedere al proprietario del progetto di fornire manualmente ogni singola abilità, talento, nemico, dungeon o oggetto quando le informazioni sono già reperibili.
-
-Il client Classic disponibile potrà essere utilizzato quando sarà necessario accedere direttamente ai dati originali.
-
-Non installare o configurare infrastrutture server emulator complete se non è tecnicamente necessario per l'estrazione o la verifica di un dato.
-
-La priorità è recuperare le informazioni utili al nostro gioco, non ricostruire un server WoW.
-
-# 10. Roadmap di sviluppo
-
-Le seguenti fasi descrivono lo sviluppo effettivo del gioco. Non rappresentano una sequenza di refactoring o preparazione tecnica.
-
-Le fasi possono essere affrontate in modo incrementale, mantenendo le dipendenze architetturali necessarie.
+L'obiettivo è arrivare a un gioco realmente utilizzabile.
 
 ## Fase 1 — Vertical Slice giocabile
 
-**Priorità massima.**
+**Priorità: MASSIMA**
 
-Trasformare l'attuale setup di test in una prima esperienza di gioco completa.
-
-Obiettivi:
-
-- Avvio del gioco e caricamento del personaggio.
-- Controllo completo del personaggio in terza persona.
-- Movimento, rotazione e telecamera.
-- Interazione con il mondo.
-- Nemici realmente combattibili.
-- Sistema di combattimento collegato al gameplay.
-- Salute, risorse, danni e morte.
-- Abilità utilizzabili durante il combattimento.
-- Prima interfaccia di gioco.
-- Primo incontro dungeon completabile.
-- Vittoria, sconfitta e ripristino della sessione.
-
-La vertical slice deve dimostrare che i sistemi esistenti possono funzionare insieme.
-
-## Fase 2 — Multiplayer cooperativo
-
-**Priorità massima e progettazione da avviare fin dalle prime fasi.**
+Realizzare un primo ciclo di gioco completo e concretamente utilizzabile.
 
 Obiettivi:
 
-- Architettura client-server.
+- Avvio del gioco.
+- Creazione o selezione del personaggio.
+- Personaggio Human Warrior di livello 60 come configurazione iniziale di riferimento.
+- Movimento in terza persona.
+- Camera funzionante.
+- Combattimento di base.
+- Targeting.
+- Nemici funzionanti.
+- Gestione della salute.
+- Abilità utilizzabili.
+- Morte e recupero.
+- Primo incontro completo.
+- Primo ambiente dungeon giocabile.
+- Collegamento tra ingresso, incontro e completamento.
+- Fondamenta per l'accesso sia Single Player sia Multiplayer.
+
+La vertical slice deve dimostrare che il progetto può funzionare come un vero Action RPG e non soltanto come una raccolta di sistemi isolati.
+
+La prima esperienza deve poter essere completata da un singolo giocatore.
+
+La progettazione deve già considerare la futura cooperazione.
+
+Non implementare un sistema Single Player separato.
+
+**Criterio di completamento:** un giocatore può entrare in un ambiente, combattere, affrontare un incontro e completare un primo ciclo di gioco.
+
+## Fase 2 — Multiplayer e sessioni
+
+**Priorità: MASSIMA — da progettare fin dall'inizio**
+
+Realizzare le fondamenta multiplayer senza compromettere la modalità Single Player.
+
+Obiettivi:
+
+- Architettura delle sessioni.
 - Connessione tra giocatori.
-- Creazione e gestione delle sessioni.
-- Creazione dei gruppi.
+- Gestione delle partite.
 - Sincronizzazione dei personaggi.
-- Sincronizzazione del movimento.
-- Sincronizzazione delle azioni di combattimento.
-- Autorità sulle azioni di gioco.
-- Gestione di disconnessioni e riconnessioni.
-- Gestione della sessione in caso di uscita di un giocatore.
-- Possibilità di giocare da soli.
-- Supporto a gruppi cooperativi.
+- Sincronizzazione delle entità rilevanti.
+- Sincronizzazione del combattimento.
+- Gestione degli stati.
+- Gestione delle disconnessioni.
+- Gestione dei gruppi.
+- Ruoli.
+- Cooperazione.
+- Compatibilità con i contenuti condivisi.
 
-Il multiplayer non deve essere aggiunto come semplice estensione finale: deve essere considerato nelle decisioni architetturali sin dall'inizio.
+Il sistema deve consentire di utilizzare gli stessi contenuti in sessioni individuali e cooperative.
 
-## Fase 3 — Classi e combattimento completo
+Non costruire un multiplayer parallelo e scollegato dai sistemi di gioco esistenti.
+
+Non rimandare le decisioni architetturali fondamentali sul multiplayer fino alla fine del progetto.
+
+**Criterio di completamento:** più giocatori possono partecipare alla stessa sessione e affrontare contenuti condivisi con una sincronizzazione coerente.
+
+## Fase 3 — Classi, abilità e combattimento completo
 
 Obiettivi:
 
-- Implementazione effettiva delle nove classi.
-- Abilità attive e passive.
-- Risorse specifiche delle classi.
-- Cooldown e costi.
+- Implementare le nove classi previste.
+- Abilità e rank.
+- Risorse.
+- Cooldown.
 - Cast e channel.
-- Interruzioni.
-- Effetti periodici.
+- Effetti.
 - Aure.
-- Buff e debuff.
-- Danni e cure.
-- Minacce e aggro.
+- Damage over time.
+- Healing over time.
+- Scuole di danno.
+- Danni compositi.
+- Mitigazioni.
+- Threat.
+- Controllo delle creature.
+- Interazioni tra abilità.
+- Sistema di statistiche.
+- Sinergie tra classi.
 - Ruoli Tank, Healer e DPS.
-- Supporto alle configurazioni e alle specializzazioni.
-- Interazioni tra abilità e talenti.
+- Supporto completo del Druid per tutti e tre i ruoli.
 
-Il sistema deve permettere l'aggiunta di nuove abilità tramite contenuti data-driven.
+Utilizzare le fonti della sezione 9 e le regole della sezione 8.
 
-Le informazioni devono essere reperite secondo la sezione 9.
+Le abilità devono essere definite in maniera data-driven quando possibile.
+
+Non implementare le classi come semplici varianti estetiche dello stesso personaggio.
+
+Ogni classe deve avere identità, risorse, abilità e possibilità di gioco riconoscibili.
+
+**Criterio di completamento:** le classi previste possono utilizzare le proprie abilità e partecipare al combattimento con comportamenti coerenti.
 
 ## Fase 4 — Dungeon, nemici e boss
 
 Obiettivi:
 
-- Sistema completo di dungeon.
-- Spawn e gestione dei nemici.
-- Archetipi e comportamenti AI.
-- Aggro e threat.
-- Pattugliamenti e leash.
-- Incontri con boss.
+- Sistema completo dei dungeon.
+- Caricamento delle aree.
+- Ingressi e uscite.
+- Spawn.
+- Creature.
+- Gruppi di nemici.
+- AI.
+- Aggro.
+- Threat.
+- Boss.
 - Fasi dei boss.
-- Abilità speciali dei boss.
-- Trigger e condizioni degli encounter.
-- Reset e completamento dei dungeon.
+- Meccaniche.
+- Adds.
+- Eventi.
 - Progressione degli incontri.
-- Ricompense finali.
+- Completamento del dungeon.
+- Gestione dei fallimenti.
+- Supporto alle difficoltà.
 
-I dungeon devono essere strutturati per supportare le diverse difficoltà.
+Utilizzare CMaNGOS, Classic-DB, VMaNGOS, Benilla e i dati originali come fonti.
 
-I dati relativi a dungeon, nemici, boss, encounter e ricompense devono essere reperiti e verificati secondo la sezione 9.
+I dungeon devono essere accessibili sia da soli sia in gruppo.
+
+Il bilanciamento deve applicare il modello condiviso descritto nella sezione 1.2.
+
+**Criterio di completamento:** i dungeon possono essere completati attraverso incontri funzionanti, con nemici e boss dotati di comportamenti e meccaniche coerenti.
 
 ## Fase 5 — Equipaggiamento, inventario e loot
 
 Obiettivi:
 
-- Inventario funzionante.
+- Inventario.
 - Equipaggiamento.
-- Slot e tipologie di oggetti.
+- Slot.
 - Statistiche degli oggetti.
-- Oggetti specifici delle classi.
-- Drop dei nemici.
+- Qualità.
+- Requisiti.
+- Bonus.
+- Set.
 - Loot table.
-- Distribuzione del loot in gruppo.
-- Ricompense dei boss.
-- Confronto tra oggetti.
-- Gestione dell'equipaggiamento durante le sessioni.
+- Drop.
+- Ricompense.
+- Gestione degli oggetti ottenuti.
+- Collegamento tra dungeon, boss e ricompense.
 
-Utilizzare le fonti della sezione 9 per dati, statistiche, requisiti, set, drop e ricompense.
+Gli oggetti devono influenzare correttamente il personaggio.
 
-## Fase 6 — Talenti e configurazioni
+Il loot deve essere coerente con le fonti e le definizioni dei contenuti.
+
+**Criterio di completamento:** il giocatore può ottenere oggetti, conservarli, equipaggiarli e verificare le modifiche al personaggio.
+
+## Fase 6 — Talenti, configurazioni e build
 
 Obiettivi:
 
-- Alberi dei talenti completi.
+- Alberi dei talenti.
 - Punti talento.
 - Prerequisiti.
-- Limiti e budget.
-- Reset dei talenti.
-- Configurazioni salvabili.
-- Specializzazioni.
-- Sinergie tra abilità e talenti.
-- Supporto a configurazioni originali.
+- Rank.
+- Configurazioni.
+- Build.
+- Modificatori delle abilità.
+- Modificatori delle statistiche.
+- Sinergie.
+- Supporto alle nove classi.
 
-Le configurazioni devono poter essere estese attraverso i dati, senza imporre vincoli esclusivi a WoW Classic.
+I talenti devono modificare realmente il comportamento del personaggio.
 
-I dati originali dei talenti devono essere verificati attraverso le fonti della sezione 9.
+Non limitarsi a visualizzare alberi statici.
 
-## Fase 7 — UI e UX
+Le build devono consentire differenti approcci a Tank, Healer e DPS, rispettando le possibilità di ciascuna classe.
+
+**Criterio di completamento:** il giocatore può configurare il proprio personaggio e utilizzare build differenti con effetti reali sul gameplay.
+
+## Fase 7 — UI/UX
 
 Obiettivi:
 
-- Creazione e selezione del personaggio.
-- Interfaccia di gruppo.
-- Barre della salute e delle risorse.
-- Barre delle abilità.
-- Cooldown visibili.
-- Target frame.
-- Nemici e boss frame.
+- HUD.
+- Barre della salute.
+- Risorse.
+- Abilità.
+- Cooldown.
+- Target.
+- Informazioni sui nemici.
+- Informazioni sui boss.
 - Inventario.
 - Equipaggiamento.
 - Talenti.
-- Dungeon finder o sistema equivalente, se previsto dal design.
-- Interfaccia delle sessioni multiplayer.
-- Menu e impostazioni.
+- Statistiche.
+- Interfaccia dei dungeon.
+- Interfaccia di gruppo.
+- Feedback del combattimento.
+- Menu.
+- Impostazioni.
+
+L'interfaccia deve essere progettata per un Action RPG in terza persona.
+
+Non replicare necessariamente l'interfaccia originale di WoW.
+
+Privilegiare leggibilità, chiarezza e immediatezza.
+
+**Criterio di completamento:** tutte le funzioni principali sono accessibili attraverso un'interfaccia coerente e utilizzabile.
 
 ## Fase 8 — Espansione dei contenuti Classic
 
 Obiettivi:
 
 - Ampliare il catalogo delle abilità.
-- Completare i talenti delle classi.
-- Ampliare il catalogo degli oggetti.
-- Ampliare i nemici e gli archetipi.
-- Implementare ulteriori dungeon.
-- Implementare contenuti raid come dungeon.
+- Completare i dati delle classi.
+- Ampliare i talenti.
+- Aggiungere creature.
+- Aggiungere nemici.
+- Aggiungere boss.
+- Aggiungere dungeon.
+- Aggiungere oggetti.
 - Ampliare le loot table.
-- Completare le meccaniche caratteristiche dei contenuti Classic.
+- Migliorare i dati ambientali.
+- Verificare i contenuti contro le fonti Classic.
 
-L'obiettivo è rendere il gioco sufficientemente ricco da offrire una vera esperienza dungeon-based.
+La priorità è aumentare la quantità e la correttezza dei contenuti effettivamente utilizzabili.
 
-Le fonti della sezione 9 devono essere utilizzate per ampliare i contenuti in modo attendibile.
+Non confondere il completamento del database con il completamento del gameplay.
+
+**Criterio di completamento:** il pack Classic contiene una quantità significativa di contenuti giocabili, coerenti e verificati.
 
 ## Fase 9 — Difficoltà e bilanciamento
 
@@ -1004,264 +1188,348 @@ Obiettivi:
 - Mythic.
 - Mythic+.
 - Ascended.
-- Scaling dei nemici.
-- Modificatori degli encounter.
-- Modificatori delle abilità.
-- Ricompense specifiche.
+- Scaling.
+- Modificatori.
+- Meccaniche aggiuntive.
+- Progressione della sfida.
+- Ricompense.
 - Bilanciamento delle classi.
-- Bilanciamento dei ruoli.
-- Bilanciamento dei gruppi.
-- Progressione della difficoltà.
+- Bilanciamento dei boss.
+- Bilanciamento Single Player.
+- Bilanciamento Multiplayer.
 
-Le difficoltà devono essere supportate dal sistema dati e non da duplicazioni manuali dei contenuti.
+Questa fase deve verificare concretamente il modello di difficoltà condiviso.
+
+Un dungeon deve rimanere lo stesso contenuto nelle due modalità, ma l'esperienza deve riflettere la differenza tra un singolo personaggio e un gruppo cooperativo.
+
+Non risolvere ogni problema aumentando semplicemente gli HP o i danni.
+
+**Criterio di completamento:** le difficoltà sono distinguibili, coerenti e affrontabili secondo il modello Single Player/Multiplayer stabilito.
 
 ## Fase 10 — Mondo, asset e presentazione visiva
 
 Obiettivi:
 
-- Ambientazioni dungeon.
-- Modelli dei personaggi.
-- Modelli dei nemici.
+- Ambienti.
+- Modelli.
 - Animazioni.
-- Animazioni di combattimento.
+- Texture.
 - Effetti visivi.
-- Particellari.
 - Illuminazione.
 - Materiali.
-- Audio-visivi degli encounter.
-- Ottimizzazione del rendering.
+- Ambientazione.
+- Identità visiva.
+- Miglioramento degli ambienti dungeon.
+- Asset dei personaggi.
+- Asset dei nemici.
+- Asset dei boss.
 
-Gli asset originali possono essere utilizzati come riferimento, rispettando le regole della sezione 9.15.
+Utilizzare le fonti originali come riferimento quando appropriato, rispettando le regole di proprietà intellettuale e redistribuzione.
+
+La priorità è migliorare la presentazione del gioco senza compromettere le prestazioni o la leggibilità del combattimento.
 
 ## Fase 11 — Audio, rifinitura e qualità
 
 Obiettivi:
 
+- Audio ambientale.
 - Effetti sonori.
-- Musiche.
 - Audio delle abilità.
-- Audio degli encounter.
-- Feedback delle azioni.
-- Miglioramenti dell'esperienza utente.
-- Ottimizzazione delle prestazioni.
-- Stabilità multiplayer.
+- Audio dei nemici.
+- Audio dei boss.
+- Musiche.
+- Feedback.
+- Ottimizzazione.
+- Stabilità.
+- Gestione degli errori.
 - Rifinitura generale.
-- Preparazione a distribuzione e aggiornamenti.
+- Qualità dell'esperienza.
+- Verifica complessiva.
 
-# 11. Strategia di implementazione e regole operative
+**Criterio di completamento:** il gioco presenta un'esperienza coerente, stabile e sufficientemente rifinita per essere utilizzato e ampliato.
 
-Questa sezione ha priorità sulle eventuali istruzioni operative precedenti presenti in documenti storici.
+---
 
-## 11.1 Obiettivo principale
+# 13. Strategia di implementazione
 
-Google AI Studio deve concentrarsi sull'implementazione delle funzionalità previste dalla roadmap.
+## 13.1 Priorità al gioco funzionante
 
-Non deve trasformare il lavoro in un'attività di manutenzione preventiva del repository.
+L'obiettivo non è costruire un'architettura teoricamente perfetta senza arrivare a un'esperienza giocabile.
 
-Deve analizzare il codice esistente, comprendere le dipendenze e implementare le funzionalità richieste utilizzando l'architettura già disponibile quando possibile.
+Ogni sistema deve contribuire alla realizzazione del gioco.
 
-## 11.2 Nessun refactoring preventivo per la dimensione dei file
+Privilegiare implementazioni complete e integrate rispetto a numerosi sistemi isolati.
 
-La dimensione dei file non costituisce un vincolo rigido.
+## 13.2 Multiplayer progettato fin dall'inizio
 
-- Non dividere file soltanto perché superano 1.000 righe.
-- Non creare nuovi moduli esclusivamente per ridurre il numero di righe.
-- Non effettuare refactoring strutturali preventivi.
-- Non rinominare o spostare file senza una motivazione tecnica concreta.
-- È consentito mantenere file di grandi dimensioni quando la loro struttura è ancora ragionevole.
-- Quando una modifica richiede una separazione logica reale, è possibile organizzare il codice in più file.
+Anche quando una funzionalità viene inizialmente verificata in Single Player, evitare decisioni che impediscano la futura sincronizzazione multiplayer.
 
-La priorità è la correttezza dell'implementazione e la coerenza architetturale, non il rispetto di un limite numerico.
+Non è necessario implementare immediatamente ogni componente di rete, ma l'architettura deve tenerne conto.
 
-## 11.3 Nessuna verifica CI durante l'implementazione
+## 13.3 Single Player come esperienza reale
 
-**Google AI Studio non deve interrompere il lavoro per occuparsi delle CI.**
+Non trattare il Single Player come una modalità di test.
+
+Deve essere una modalità effettivamente utilizzabile, con accesso a tutti i contenuti.
+
+Non aggiungere contenuti esclusivi o progressioni separate.
+
+## 13.4 Evitare sistemi paralleli
+
+Non creare due implementazioni indipendenti di:
+
+- Dungeon.
+- Nemici.
+- Boss.
+- Abilità.
+- Loot.
+- Progressione.
+- Difficoltà.
+
+Le differenze tra Single Player e Multiplayer devono essere gestite dal modello comune di gioco e dal bilanciamento.
+
+## 13.5 Preservare il codice esistente
+
+Prima di implementare una nuova funzionalità, analizzare il codice e i sistemi già disponibili.
+
+Riutilizzare le implementazioni esistenti quando corrette.
+
+Non riscrivere un sistema funzionante senza una motivazione concreta.
+
+## 13.6 Refactoring
+
+Non eseguire refactoring preventivi soltanto per ridurre la dimensione dei file.
+
+È consentito intervenire sulla struttura quando necessario per implementare correttamente una funzionalità o risolvere un problema reale.
+
+Evitare frammentazioni artificiali e moduli privi di responsabilità significativa.
+
+Mantenere nomi descrittivi e coerenti con le responsabilità dei moduli.
+
+## 13.7 Test
+
+Preservare i test esistenti.
+
+Non eliminare o indebolire test per far apparire il progetto funzionante.
+
+Quando si aggiungono funzionalità, considerare:
+
+- Unit test.
+- Integration test.
+- Test di combattimento.
+- Test di caricamento RON.
+- Test di progressione.
+- Test di dungeon.
+- Test headless.
+- Test multiplayer.
+- Test delle interazioni tra classi.
+- Test del bilanciamento.
+
+La verifica completa dei test e della CI verrà eseguita dopo il ciclo di implementazione.
+
+---
+
+# 14. Istruzioni operative per Google AI Studio
+
+Google AI Studio deve utilizzare questa roadmap come riferimento progettuale e operativo.
+
+## 14.1 Analisi iniziale
+
+Prima di modificare il codice:
+
+1. Analizzare il repository completo.
+2. Leggere la struttura esistente.
+3. Analizzare i sistemi implementati.
+4. Analizzare i file RON.
+5. Esaminare i test.
+6. Individuare funzionalità mancanti o incomplete.
+7. Individuare dipendenze tra sistemi.
+8. Confrontare lo stato reale del codice con le fasi della roadmap.
+
+Non presumere che un sistema sia assente soltanto perché non è immediatamente evidente.
+
+Non presumere che un sistema sia completo soltanto perché esistono i relativi file.
+
+Distinguere tra infrastruttura presente, implementazione parziale e funzionalità realmente utilizzabile.
+
+## 14.2 Implementazione
+
+Procedere secondo le fasi della roadmap.
+
+Per ogni attività:
+
+- Analizzare prima il codice esistente.
+- Individuare i file coinvolti.
+- Verificare le dipendenze.
+- Implementare la funzionalità completa.
+- Integrare il nuovo codice con i sistemi esistenti.
+- Preservare i comportamenti già stabiliti.
+- Non creare duplicati.
+- Non rimuovere test.
+- Non inventare meccaniche non approvate.
+- Non modificare arbitrariamente le regole di combattimento.
+
+## 14.3 Ricerca autonoma
+
+Google AI Studio deve effettuare autonomamente le ricerche necessarie per recuperare i dati del gioco.
+
+Non deve chiedere continuamente all'utente dove trovare informazioni che possono essere ricercate attraverso le fonti della sezione 9.
+
+Deve confrontare le fonti, verificare la versione Classic e documentare le informazioni mancanti o in conflitto.
+
+Non inventare dati per riempire le lacune.
+
+## 14.4 Regola fondamentale Single Player/Multiplayer
+
+Questa regola deve essere rispettata durante tutte le fasi:
+
+**Stessi contenuti, stesso accesso, esperienze bilanciate diversamente.**
+
+Non creare dungeon esclusivi per il multiplayer.
+
+Non bloccare i dungeon Mythic o Ascended al Single Player.
+
+Non creare una progressione Single Player separata.
+
+Non rendere automaticamente ogni incontro facile da soli.
+
+La cooperazione deve offrire vantaggi reali attraverso ruoli, sinergie, gestione delle minacce e meccaniche degli incontri.
+
+Il bilanciamento deve essere più profondo di un semplice aumento o diminuzione delle statistiche.
+
+## 14.5 CI e verifiche intermedie
 
 Durante l'implementazione:
 
-- Non deve avviare workflow CI come attività di verifica periodica.
-- Non deve richiedere che Linux e Windows siano verdi prima di procedere.
-- Non deve fermarsi per correggere immediatamente ogni errore di compilazione.
-- Non deve trasformare il lavoro in una sequenza di correzioni CI.
-- Non deve chiedere autorizzazione per proseguire a causa di errori CI.
-- Non deve dedicare fasi della roadmap alla manutenzione dei workflow.
+- Non avviare CI dopo ogni modifica.
+- Non fermare il lavoro per errori temporanei di compilazione.
+- Non chiedere continuamente all'utente di controllare le GitHub Actions.
+- Non dedicare le fasi di implementazione a refactoring preventivi.
+- Non bloccare lo sviluppo per avviare test completi a ogni passaggio.
 
-Gli eventuali errori di compilazione, test o CI verranno analizzati e risolti successivamente, dopo il completamento dell'implementazione pianificata.
+Registrare gli eventuali problemi tecnici rilevati e affrontarli nella fase di verifica complessiva.
 
-Questa regola non autorizza a ignorare deliberatamente la correttezza del codice: significa soltanto che la verifica e la correzione complessiva verranno affrontate in una fase successiva.
+La baseline documentata è CI Run #33 SUCCESS.
 
-## 11.4 Preservazione del progetto
+## 14.6 Controllo delle modifiche
 
-- Non eliminare test per far apparire funzionante un sistema.
-- Non rimuovere funzionalità esistenti senza una ragione documentata.
-- Non sostituire sistemi funzionanti con implementazioni incomplete.
-- Non modificare meccaniche già stabilite senza autorizzazione.
-- Non inventare contenuti o regole di gioco che contraddicano questa roadmap.
-- Non introdurre dipendenze inutili.
-- Non duplicare sistemi già disponibili.
-- Non modificare arbitrariamente la struttura dei pack RON.
+Non effettuare commit, push, merge, cancellazioni o altre modifiche Git irreversibili senza autorizzazione esplicita dell'utente.
 
-## 11.5 Analisi prima dell'implementazione
+Non creare branch aggiuntivi senza autorizzazione.
 
-Prima di ogni gruppo significativo di modifiche:
+Il branch di riferimento è `main`.
 
-1. Analizzare i file coinvolti.
-2. Individuare i sistemi già esistenti.
-3. Comprendere le dipendenze.
-4. Individuare le funzionalità mancanti.
-5. Consultare le fonti della sezione 9 quando sono necessari dati originali.
-6. Implementare la soluzione utilizzando il codice esistente quando possibile.
+Non cancellare file, test o contenuti esistenti soltanto perché sembrano inutilizzati senza averne verificato prima il ruolo.
 
-Non è necessario produrre lunghi report di analisi prima di ogni modifica: l'obiettivo è procedere concretamente con lo sviluppo.
+## 14.7 Comunicazione dei progressi
 
-## 11.6 Modifiche al repository
+Al termine di ogni fase o gruppo significativo di attività, fornire un resoconto che distingua chiaramente:
 
-Google AI Studio deve preparare modifiche coerenti con il branch di lavoro autorizzato.
+- Funzionalità implementate.
+- Funzionalità già presenti e riutilizzate.
+- Funzionalità parziali.
+- Funzionalità ancora mancanti.
+- File principali modificati.
+- Dati recuperati dalle fonti.
+- Problemi tecnici individuati.
+- Dipendenze ancora da risolvere.
+- Criteri di completamento soddisfatti.
 
-Non deve effettuare autonomamente:
+Non dichiarare completata una fase soltanto perché il codice è stato scritto.
 
-- Push non autorizzati.
-- Merge non autorizzati.
-- Eliminazioni massive di file.
-- Modifiche distruttive non concordate.
+---
 
-Le modifiche devono rimanere verificabili e comprensibili.
+# 15. Verifica complessiva dopo l'implementazione
 
-## 11.7 Ricerca e acquisizione dei contenuti
+Al termine delle attività di implementazione deve essere effettuata una verifica completa del repository.
 
-Prima di creare grandi quantità di contenuti, Google AI Studio deve verificare quali dati sono già presenti nel repository e quali devono essere acquisiti.
+Questa fase non deve essere confusa con le verifiche intermedie.
 
-Non duplicare dati già disponibili.
+Obiettivi:
 
-L'acquisizione deve essere organizzata per categoria, non effettuata casualmente.
+1. Analizzare nuovamente l'intero repository.
+2. Verificare la coerenza architetturale.
+3. Individuare errori di compilazione.
+4. Correggere gli errori di compilazione.
+5. Eseguire i test.
+6. Correggere i test falliti.
+7. Verificare i caricamenti dei pack RON.
+8. Verificare le integrazioni tra sistemi.
+9. Verificare le classi.
+10. Verificare le abilità.
+11. Verificare talenti e build.
+12. Verificare dungeon e boss.
+13. Verificare equipaggiamento e loot.
+14. Verificare il modello Single Player.
+15. Verificare il modello Multiplayer.
+16. Verificare la sincronizzazione delle sessioni.
+17. Verificare le difficoltà.
+18. Verificare i contenuti Classic e Ascended.
+19. Eseguire le GitHub Actions.
+20. Correggere gli eventuali errori Linux e Windows.
+21. Ripetere le verifiche fino a ottenere una CI coerente e verde.
 
-Ordine di lavoro consigliato:
+Non eliminare test per ottenere un risultato positivo.
 
-1. Abilità e spell delle classi.
-2. Talenti e prerequisiti.
-3. Statistiche, attributi e risorse.
-4. Effetti, aure e interazioni.
-5. Creature e archetipi nemici.
-6. Boss e relative meccaniche.
-7. Dungeon e relativi encounter.
-8. Oggetti ed equipaggiamento.
-9. Loot table e ricompense.
-10. Contenuti aggiuntivi e originali.
+Non alterare le meccaniche stabilite per aggirare errori.
 
-Questo ordine è indicativo e può essere modificato in base alle dipendenze reali dell'implementazione.
+Ogni correzione deve preservare il comportamento progettato.
 
-## 11.8 Non limitarsi ai dati già presenti
+---
 
-I dati attualmente presenti nei due pack RON rappresentano soltanto una base iniziale.
+# 16. Criteri di completamento delle fasi
 
-Google AI Studio deve ampliare progressivamente i contenuti utilizzando le fonti indicate nella sezione 9.
+Una fase può essere considerata:
 
-Non considerare sufficienti le attuali 31 abilità, i 27 alberi dei talenti, i 4 archetipi nemici o il solo dungeon Deadmines.
+**Implementata:** il codice e le funzionalità richieste sono stati realizzati.
 
-L'obiettivo è costruire un catalogo di contenuti sostanziale e coerente con le possibilità del gioco.
+**Verificata:** i comportamenti richiesti sono stati controllati attraverso test o verifiche appropriate.
 
-## 11.9 Verifica dei contenuti acquisiti
+**Completata:** i criteri di accettazione sono soddisfatti e le dipendenze necessarie sono disponibili.
 
-Un contenuto non è completo soltanto perché è stato inserito in un file RON.
+Non confondere questi tre stati.
 
-Deve essere verificato anche:
+Una fase non deve essere dichiarata completata se presenta ancora funzionalità fondamentali mancanti.
 
-- Identificativi.
-- Riferimenti ad altri contenuti.
-- Requisiti.
-- Statistiche.
-- Effetti.
-- Comportamento runtime.
-- Interazioni con gli altri sistemi.
-- Compatibilità con il pack di appartenenza.
-- Provenienza delle informazioni.
+---
 
-I dati non verificati devono essere identificabili e non devono essere confusi con dati originali confermati.
+# 17. Fonti di verità
 
-## 11.10 Ricerca autonoma delle fonti
+In caso di dubbi o contraddizioni, utilizzare questo ordine di riferimento:
 
-Google AI Studio deve consultare autonomamente le repository pubbliche, la documentazione tecnica e le fonti indicate nella sezione 9.
+1. Decisioni progettuali esplicite dell'utente.
+2. Questa roadmap.
+3. Codice effettivamente presente nel repository.
+4. Test esistenti.
+5. Definizioni dei pack RON.
+6. Fonti originali e tecniche della sezione 9.
 
-Non deve chiedere al proprietario del progetto di fornire manualmente ogni singola abilità, talento, nemico, dungeon o oggetto quando le informazioni sono già reperibili.
+Le fonti esterne servono a verificare e ricostruire i dati del gioco, ma non possono sovrascrivere le decisioni progettuali esplicite.
 
-Il client Classic disponibile potrà essere utilizzato quando sarà necessario accedere direttamente ai dati originali.
+Non modificare una regola stabilita soltanto perché un emulator o una fonte esterna presenta un comportamento differente.
 
-Non installare o configurare infrastrutture server emulator complete se non è tecnicamente necessario per l'estrazione o la verifica di un dato.
+---
 
-La priorità è recuperare le informazioni utili al nostro gioco, non ricostruire un server WoW.
+# 18. Primo obiettivo operativo
 
-# 12. Verifica complessiva dopo l'implementazione
+Il primo obiettivo è realizzare una **vertical slice giocabile**, mantenendo fin dall'inizio una progettazione compatibile con il Multiplayer.
 
-La verifica tecnica completa verrà affrontata dopo il completamento del lavoro previsto.
+Google AI Studio deve:
 
-In questa fase verranno analizzati:
+1. Analizzare il repository.
+2. Confrontare il codice con questa roadmap.
+3. Individuare le funzionalità già presenti.
+4. Individuare le lacune reali.
+5. Proseguire con l'implementazione della Fase 1.
+6. Considerare fin dall'inizio i requisiti architetturali della Fase 2.
+7. Proseguire ordinatamente con le fasi successive.
 
-- Errori di compilazione.
-- Errori di dipendenze e tipi.
-- Test unitari falliti.
-- Test di integrazione falliti.
-- Test headless.
-- Problemi multipiattaforma.
-- Problemi di integrazione tra sistemi.
-- Problemi di gameplay.
-- Problemi di sincronizzazione multiplayer.
-- Correttezza dei dati RON.
-- Completezza dei contenuti acquisiti.
-- Coerenza tra fonti originali e implementazione.
+Non iniziare con un nuovo refactoring generale.
 
-La correzione degli errori deve preservare le funzionalità previste e i test esistenti.
+Non riscrivere i sistemi già funzionanti senza necessità.
 
-Non si devono eliminare test o ridurre artificialmente la copertura per ottenere un risultato verde.
+Non introdurre funzionalità estranee alle priorità attuali.
 
-Il completamento di una fase di sviluppo e la verifica tecnica complessiva sono due attività distinte.
+Non chiedere all'utente di ripetere le decisioni già contenute in questa roadmap.
 
-# 13. Criteri di completamento
-
-Una fase può essere considerata implementata quando le funzionalità previste sono state sviluppate.
-
-Una fase può essere considerata verificata quando le sue funzionalità sono state controllate e i problemi individuati sono stati risolti.
-
-Una fase può essere considerata completata quando sono soddisfatti entrambi i criteri.
-
-La presenza di codice non ancora verificato non deve bloccare automaticamente l'avanzamento delle attività di implementazione successive.
-
-Per i contenuti acquisiti, la verifica deve comprendere anche la provenienza e la correttezza dei dati.
-
-# 14. Fonti di verità
-
-In caso di incongruenze, utilizzare il seguente ordine:
-
-1. Questa roadmap.
-2. Codice sorgente attualmente presente nel repository.
-3. Test esistenti, come documentazione del comportamento atteso.
-4. Definizioni dei pack RON.
-5. Fonti originali e tecniche indicate nella sezione 9.
-6. Documentazione storica, soltanto come riferimento.
-
-### 14.1 Valutazione delle fonti esterne
-
-Le fonti esterne devono essere valutate in base alla loro compatibilità con la build 1.12.1.5875 e alla categoria di informazione.
-
-Per i dati originali del client, il client 1.12.1.5875 costituisce il riferimento primario.
-
-Per i comportamenti server-side, CMaNGOS Classic e VMaNGOS costituiscono riferimenti tecnici indipendenti da confrontare.
-
-Per i dati di popolamento del mondo, creature, oggetti, spawn e loot, Classic-DB costituisce una fonte di riferimento primaria, soggetta a verifica.
-
-Benilla rimane un riferimento tecnico per il mondo e l'integrazione ambientale.
-
-Nessuna fonte esterna può sovrascrivere automaticamente le decisioni progettuali esplicitamente stabilite in questa roadmap.
-
-Le fonti esterne forniscono informazioni, non istruzioni architetturali da applicare senza valutazione.
-
-# 15. Primo obiettivo operativo
-
-**Realizzare una prima esperienza di gioco realmente funzionante, costruendo sopra i sistemi già presenti nel repository.**
-
-Il lavoro deve procedere verso un gioco concreto, con combattimento, personaggi, nemici, dungeon e multiplayer cooperativo.
-
-Non dedicare il progetto a refactoring preventivi, controlli CI continui o preparazioni tecniche che non producano funzionalità effettive.
-
-La priorità è costruire il gioco.
-
-La ricerca e l'acquisizione dei dati devono seguire le fonti e le regole della sezione 9, evitando contenuti inventati quando sono disponibili informazioni attendibili.
+**Obiettivo finale: realizzare un Action RPG cooperativo completo, con contenuti condivisi tra Single Player e Multiplayer, classi riconoscibili, combattimento profondo, dungeon impegnativi, progressione significativa e un'architettura estendibile.**
