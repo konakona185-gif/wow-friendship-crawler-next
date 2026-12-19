@@ -44,7 +44,7 @@ pub(in crate::combat) fn dispatch_combat_events(
     mut event_queue: ResMut<CombatEventQueue>,
     database: Res<ContentDatabase>,
     mut pending: ResMut<PendingCombatEffects>,
-    subscribers: Query<(&CombatEffectSubscriptions, Option<&CombatAttributes>)>,
+    subscribers: Query<(Option<&CombatEffectSubscriptions>, Option<&CombatAttributes>)>,
     combatants: Query<
         (
             Entity,
@@ -76,7 +76,19 @@ pub(in crate::combat) fn dispatch_combat_events(
         let next_generation = generation + 1;
         let source_attributes = attributes.cloned().unwrap_or_default();
 
-        for effect_id in subscriptions.iter() {
+        // Gli effetti periodici sono dichiarati direttamente nelle definizioni
+        // delle aure e non richiedono una sottoscrizione da abilità passiva.
+        let effect_ids: Vec<_> = if event.trigger == EffectTrigger::OnPeriodicTick {
+            event.effect.iter().cloned().collect()
+        } else {
+            let Some(subscriptions) = subscriptions else {
+                continue;
+            };
+
+            subscriptions.iter().cloned().collect()
+        };
+
+        for effect_id in &effect_ids {
             let Some(definition) = database.effect(effect_id) else {
                 warn!("Effetto reattivo non registrato: {}", effect_id.as_str());
                 continue;
