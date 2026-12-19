@@ -251,11 +251,10 @@ fn on_kill_reactive_passive_triggers_when_enemy_is_defeated() {
         Some(enemy),
         0.0,
     );
-    app.world_mut()
-        .get_mut::<HealthPool>(player)
-        .unwrap()
-        .apply_damage(50.0)
-        .unwrap();
+
+    *app.world_mut().get_mut::<HealthPool>(player).unwrap() =
+        HealthPool::new(50.0, 100.0).unwrap();
+
     {
         let mut known = app.world_mut().get_mut::<KnownAbilities>(player).unwrap();
         known.learn(lethal_ability.clone());
